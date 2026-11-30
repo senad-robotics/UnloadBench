@@ -51,6 +51,68 @@ function listScenes() {
   get("next").disabled=page+1>=total;
   get("page").textContent=total ? (page+1)+" / "+total : "0 / 0";
 }
+const batchCache = new Map();
+let previewMode = "iso";
+let activeShapes;
+
+function drawPreview() {
+  if (!activeShapes || !current) return;
+  const plan = get("plan");
+  catalogDrawing.draw(plan,current,activeShapes,previewMode);
+  plan.classList.remove("raster");
+  plan.style.removeProperty("background-image");
+  plan.setAttribute("aria-label",current.id+" · "+(previewMode==="iso"?"Isometric view":"Top view")+" of "+current.items+" cargo items.");
+  get("legend").textContent = "Cargo height, low to high";
+  get("render-status").textContent = "";
+  syncViewButtons(previewMode);
+}
+
+function syncViewButtons(mode) {
+  for (const id of ["iso","top"]) {
+    const button = get(id);
+    button.disabled = !activeShapes;
+    button.setAttribute("aria-pressed",String(id===mode));
+  }
+}
+
+for (const mode of ["iso","top"]) {
+  get(mode).addEventListener("click",()=>{
+    previewMode = mode;
+    drawPreview();
+  });
+}
+
+async function loadGeometry(scene, sheet) {
+  const [family,number] = scene.id.split("-");
+  const batch = String(Math.floor((Number(number)-1)/25)).padStart(2,"0");
+  const file = "assets/catalog-geometry/"+family+"-"+batch+"-"+sheet.origin+".json";
+  activeShapes = undefined;
+  syncViewButtons("top");
+  get("render-status").textContent = "Loading geometry…";
+  try {
+    if (!batchCache.has(file)) {
+      if (batchCache.size>=6) batchCache.delete(batchCache.keys().next().value);
+      const response = fetch(file).then(data=>{
+        if (!data.ok) throw Error("Geometry unavailable");
+        return data.json();
+      });
+      batchCache.set(file,response);
+    }
+    const data = await batchCache.get(file);
+    if (current!==scene) return;
+    const shapes = data.scenes[scene.id].shapes;
+    if (shapes.length!==scene.items) throw Error("Incomplete geometry");
+    activeShapes = shapes.map(catalogDrawing.body);
+    drawPreview();
+  } catch {
+    batchCache.delete(file);
+    if (current!==scene) return;
+    activeShapes = undefined;
+    syncViewButtons("top");
+    get("render-status").textContent = "Showing the archived top view.";
+  }
+}
+
 function displayScene(scene) {
   const sheet=index.sheets[scene.sheet], derived=sheet.origin==="photo_layout";
   const col=scene.tile%sheet.columns, row=Math.floor(scene.tile/sheet.columns);
@@ -61,6 +123,9 @@ function displayScene(scene) {
   get("deck").textContent=scene.length+" × "+scene.width+" m";
   get("carrier").textContent=carrierNames[scene.carrier] || scene.carrier;
   const view=get("plan");
+  view.replaceChildren();
+  view.classList.add("raster");
+  get("legend").textContent="Cargo height, low to high";
   view.style.backgroundImage='url("assets/'+sheet.file+'")';
   view.style.backgroundSize=(sheet.columns*100)+"% "+(sheet.rows*100)+"%";
   view.style.backgroundPosition=(100*col/(sheet.columns-1))+"% "+(100*row/(sheet.rows-1))+"%";
@@ -76,7 +141,8 @@ function displayScene(scene) {
     const sources=scene.sections.map(s=>s.dataset+" / "+s.image+" (#"+s.image_id+")");
     get("references").textContent="Source annotation records · "+sources.join(" · ");
   }
-  get("sheet-notice").replaceChildren("The preview projects the oriented cargo shapes onto the carrier and shades them by height. Preview sheet ",sourceLink(sheet.file,"assets/"+sheet.file)," uses the scene terms above.");
+  get("sheet-notice").replaceChildren("The preview uses the released cargo positions and orientations. Cartons, totes and bags use box envelopes. Tubes use cylinders. Rendering omits textures and carrier walls. ", sourceLink("Archived top-view sheet","assets/"+sheet.file),".");
+  loadGeometry(scene,sheet);
   get("copy-fallback").hidden=true;
   clearTimeout(copyTimer);get("copy").textContent="Copy scene link";
 }

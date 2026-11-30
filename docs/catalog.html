@@ -4,23 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Browse all 1,000 released UnloadBench scenes, inspect cargo footprints and find source and license information for each layout.">
+  <meta name="description" content="Explore all 1,000 UnloadBench test scenes in isometric and plan views. Filter cargo layouts by task, difficulty and source.">
   <title>Test scene catalog · UnloadBench</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="catalog.css?v=9fee70cfe">
-  <script src="catalog.js?v=6cb777c1c" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=catalog4">
+  <script src="catalog-render.js?v=catalog4" defer></script>
+  <script src="catalog.js?v=catalog4" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to scenes</a>
   <header><div class="wrap nav">
-    <a href="./" class="brand"><img width="26" height="26" alt="" src="assets/mark.svg">UnloadBench</a>
+    <a href="./" class="brand"><img width="27" height="27" alt="" src="assets/mark.svg">UnloadBench</a>
+    <nav aria-label="Project"><a href="./">Overview</a><a href="paper/UnloadBench.pdf" target="_blank" rel="noopener">Paper PDF</a><a href="https://github.com/senad-robotics/UnloadBench">Code</a></nav>
   </div></header>
-  <main class="wrap">
-    <div class="intro"><div><h1>Test scene catalog</h1>
-      <p>Explore the cargo layout, carrier and source of each of the 1,000 released scenes.</p></div>
-      <a class="download" href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz"><span>Download scene geometry</span> <span aria-hidden="true">↓</span></a>
+  <main id="main" class="wrap">
+    <div class="intro">
+      <div><h1>Test scene catalog</h1><p>Explore 500 truck loads and 500 pallets across four difficulty tiers.</p></div>
+      <a class="download" href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download geometry</a>
     </div>
     <div class="filters">
-      <label><span>Find a scene</span><input id="query" type="search" placeholder="truck-0001" autocomplete="off"></label>
+      <label><span>Find a scene</span><input id="query" type="search" placeholder="e.g. truck-0001" autocomplete="off"></label>
       <label><span>Task</span><select id="task"><option value="">Both tasks</option><option value="A">Truck unloading</option><option value="B">Pallet depalletizing</option></select></label>
       <label><span>Tier</span><select id="tier"><option value="">All tiers</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
       <label><span>Origin</span><select id="origin"><option value="">All origins</option><option value="procedural">Procedural</option><option value="photo_layout">SCD-derived</option></select></label>
@@ -28,16 +31,16 @@
     <p id="notice" role="status">Loading the scene index…</p>
     <div id="browser" class="browser" hidden>
       <section id="detail" aria-labelledby="scene-id">
-        <div class="detail-head"><h2 id="scene-id"></h2><button class="share" id="copy" type="button">Copy scene link</button></div>
+        <div class="detail-head"><div><h2 id="scene-id"></h2><span id="carrier"></span></div><button class="share" id="copy" type="button">Copy scene link</button></div>
         <div id="copy-fallback" hidden><label><span>Scene link</span><input id="link" readonly></label></div>
         <figure>
-          <div class="plan-head"><strong>Top view of cargo footprints</strong><span id="carrier"></span></div>
-          <div class="viewport"><div id="plan" role="img"></div></div>
-          <figcaption><span class="ramp" aria-hidden="true"></span><span>Lighter footprints have higher top surfaces within this scene.</span></figcaption>
+          <div class="plan-head"><strong>Cargo geometry</strong><div class="views" role="group" aria-label="Geometry view"><button type="button" id="iso" aria-pressed="true">Isometric</button><button type="button" id="top" aria-pressed="false">Top view</button></div></div>
+          <div class="viewport"><div id="plan" role="img"></div><span id="render-status" role="status"></span></div>
+          <figcaption><span class="ramp" aria-hidden="true"></span><span id="legend">Cargo height, low to high</span></figcaption>
         </figure>
         <dl class="facts"><div><dt>Task</dt><dd id="detail-task"></dd></div><div><dt>Tier</dt><dd id="detail-tier"></dd></div>
           <div><dt>Cargo items</dt><dd id="items"></dd></div><div><dt>Carrier footprint</dt><dd id="deck"></dd></div></dl>
-        <div class="credit"><h3>Source and reuse</h3><p id="terms"></p><p id="credit"></p><p id="references"></p><p id="sheet-notice"></p></div>
+        <details class="credit"><summary>Source and reuse</summary><p id="terms"></p><p id="credit"></p><p id="references"></p><p id="sheet-notice"></p></details>
       </section>
       <section class="results" aria-labelledby="results-title">
         <div class="results-head"><h2 id="results-title">Matching scenes</h2><span id="count"></span></div>

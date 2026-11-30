@@ -28,7 +28,7 @@ Start with the example depth policy, then plug in your model and request an eval
 
 The test set contains **500 truck and container unloading scenes** (task A) and **500 pallet depalletizing scenes** (task B). Each task has 125 scenes in each of four difficulty tiers. Of the 1,000 layouts, 817 were generated procedurally and 183 were reconstructed from SCD carton annotations. The geometry archive covers the test split only.
 
-Browse a top-down preview of every test scene in the catalog, or download all 1,000 geometries into the repository root. The optional material pack supplies baked colour and normal maps for textured views. [Browse all scenes](https://senad-robotics.github.io/UnloadBench/catalog.html) · [Download scenes.json.gz](https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz) · [Download materials.zip](https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip) · [Scene guide](docs/scenes.md) · [Material guide](docs/materials.md)
+Explore each load in isometric or top view in the catalog, or download all 1,000 geometries into the repository root. The optional material pack supplies baked colour and normal maps for textured views. [Browse all scenes](https://senad-robotics.github.io/UnloadBench/catalog.html) · [Download scenes.json.gz](https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz) · [Download materials.zip](https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip) · [Scene guide](docs/scenes.md) · [Material guide](docs/materials.md)
 
 With Python 3.10 or later, install the rendering dependencies, then list three truck scenes, render one truck scene, and export one pallet scene to USD.
 
