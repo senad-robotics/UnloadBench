@@ -1,0 +1,28 @@
+UnloadBench public research toolkit 1.7.0
+Copyright 2026 The UnloadBench Authors
+
+Required Notice: Copyright 2026 The UnloadBench Authors.
+
+The offline evaluator and baseline implementations follow the UnloadBench
+1.7.0 research release. See LICENSE for the terms of this edition.
+
+FANUC robot descriptions and visual/collision meshes
+Upstream: https://github.com/FANUC-CORPORATION/fanuc_description
+Copyright FANUC America Corporation and FANUC CORPORATION.
+Licensed under the Apache License, Version 2.0. The model-specific notices
+under robots/models/ identify changes made to the upstream descriptions.
+
+The optional ACT adapter uses Hugging Face LeRobot, installed separately.
+https://github.com/huggingface/lerobot
+
+Project reference renders
+dock.webp, mast.webp and cargo.webp are resized WebP versions of the
+UnloadBench dock, mast camera and carton reference renders.
+Credit: The UnloadBench Authors. License: CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+Barlow fonts
+Copyright 2017 The Barlow Project Authors. SIL Open Font License 1.1.
+https://github.com/jpt/barlow
+See docs/assets/FONT-LICENSE.txt for the license text.
+
