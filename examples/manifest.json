@@ -1,0 +1,4 @@
+[
+  {"scene":"A_0_101","task":"A_container_unloading","tier":0,"items":8},
+  {"scene":"B_1_102","task":"B_pallet_depalletizing","tier":1,"items":4}
+]

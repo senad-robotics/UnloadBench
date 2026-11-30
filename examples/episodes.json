@@ -1,0 +1,27 @@
+[
+  {
+    "scene": "A_0_101",
+    "task": "A_container_unloading",
+    "tier": 0,
+    "items": 8,
+    "delivered": 6,
+    "disturbed": 0,
+    "collapsed": 0,
+    "crushed": 1,
+    "damaged": 1,
+    "duration_s": 74,
+    "decision_s": 5,
+    "valid": true
+  },
+  {
+    "scene": "B_1_102",
+    "task": "B_pallet_depalletizing",
+    "tier": 1,
+    "items": 4,
+    "delivered": 4,
+    "disturbed": 0,
+    "collapsed": 0,
+    "duration_s": 60,
+    "valid": true
+  }
+]
