@@ -1,0 +1,47 @@
+{
+  "id": "ub_mobile_m710",
+  "arm_model": "FANUC M-710iD/70",
+  "track": "main",
+  "tasks": [
+    "A"
+  ],
+  "arm_urdf": "../models/fanuc_m710id70/m710id70.urdf",
+  "base_link": "base_link",
+  "tool_frame": "fanuc_flange",
+  "base_type": "mobile_lift",
+  "end_effector": "cup_array",
+  "place_target": "onboard_conveyor",
+  "sensors": [
+    {
+      "name": "mast_rgbd",
+      "kind": "rgbd",
+      "mount": "base"
+    },
+    {
+      "name": "wrist_rgbd",
+      "kind": "rgbd",
+      "mount": "flange"
+    },
+    {
+      "name": "lidar_top",
+      "kind": "lidar",
+      "mount": "base"
+    },
+    {
+      "name": "front_rgbd",
+      "kind": "rgbd",
+      "mount": "base"
+    },
+    {
+      "name": "front_left_rgbd",
+      "kind": "rgbd",
+      "mount": "base"
+    },
+    {
+      "name": "front_right_rgbd",
+      "kind": "rgbd",
+      "mount": "base"
+    }
+  ],
+  "license": "CC-BY-NC-4.0"
+}

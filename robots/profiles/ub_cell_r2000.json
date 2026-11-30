@@ -1,0 +1,22 @@
+{
+  "id": "ub_cell_r2000",
+  "arm_model": "FANUC R-2000iC/165F",
+  "track": "main",
+  "tasks": [
+    "B"
+  ],
+  "arm_urdf": "../models/fanuc_r2000ic165f/r2000ic_165f.urdf",
+  "base_link": "base_link",
+  "tool_frame": "fanuc_flange",
+  "base_type": "fixed",
+  "end_effector": "foam_area",
+  "place_target": "onboard_conveyor",
+  "sensors": [
+    {
+      "name": "overhead_rgbd",
+      "kind": "rgbd",
+      "mount": "base"
+    }
+  ],
+  "license": "CC-BY-NC-4.0"
+}
