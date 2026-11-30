@@ -17,6 +17,8 @@ https://creativecommons.org/licenses/by-nc/4.0/
 The separately downloadable test geometry and baked materials have their own terms. For this edition, 817 procedural scenes and the team’s baked maps are for noncommercial research, with prior written permission required for redistribution. The 183 SCD-derived scenes are licensed under CC BY-NC-SA 4.0. See LICENSES/Scene-Research-Terms.txt and docs/scenes.md.
 
 Component-specific terms
+* Institutional logos in docs/assets/institutions/ retain their respective
+  owners' rights. See NOTICE for sources.
 * Each geometry preview in docs/assets/catalog-geometry/ follows the terms
   of its source scene. Each JSON file identifies its license and credits.
 * The paper and supplementary material in docs/paper/UnloadBench.pdf are

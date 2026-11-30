@@ -12,6 +12,16 @@ Copyright FANUC America Corporation and FANUC CORPORATION.
 Licensed under the Apache License, Version 2.0. The model-specific notices
 under robots/models/ identify changes made to the upstream descriptions.
 
+Author affiliation marks
+The institutional marks in docs/assets/institutions/ identify the authors'
+affiliations. The marks belong to their respective institutions.
+Department of Electronic Engineering, Tsinghua University: https://www.ee.tsinghua.edu.cn/en/
+SENAD: https://senad.ai/
+Tsinghua Shenzhen International Graduate School: https://www.sigs.tsinghua.edu.cn/
+Peking University: https://www.pku.edu.cn/
+Beijing Institute of Technology: https://www.bit.edu.cn/
+North University of China: https://www.nuc.edu.cn/xxgk/xxbs.htm
+
 The optional ACT adapter uses Hugging Face LeRobot, installed separately.
 https://github.com/huggingface/lerobot
 
