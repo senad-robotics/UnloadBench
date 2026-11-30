@@ -31,17 +31,16 @@ a:hover { text-decoration-thickness: .12em; }
 
 .masthead { border-bottom: 1px solid var(--line); }
 .masthead-inner { width: var(--page); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.7rem; }
-.home-link { display: inline-flex; align-items: center; gap: .53rem; color: var(--ink); font: 750 1.18rem/1 var(--sans); letter-spacing: -.028em; text-decoration: none; }
-.brand-icon { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; background: #292742; border-radius: .45rem; }
-.brand-icon img { filter: brightness(0) invert(1); }
+.home-link { display: inline-flex; align-items: center; min-height: 2.65rem; font: 750 1.43rem/1 var(--sans); letter-spacing: -.04em; text-decoration: none; }
 .section-nav, .resource-links, .inline-links { display: flex; align-items: center; flex-wrap: wrap; }
 .section-nav { gap: clamp(1rem, 2.5vw, 2.1rem); }
 .section-nav a { font-weight: 560; font-size: .98rem; color: #495064; text-decoration: none; }
-.section-nav a:hover, .home-link:hover { color: var(--link); }
+.section-nav a:hover { color: var(--link); }
 
 .paper-header { padding: clamp(2.15rem, 4vw, 4rem) max(1rem, calc((100% - 69rem) / 2)) 0; text-align: center; }
 h1 { color: #20212f; font: 620 clamp(2rem, 3.45vw, 3.12rem)/1.09 var(--sans); letter-spacing: -.034em; }
-.wordmark { display: block; width: fit-content; margin: 0 auto .46rem; font: 780 clamp(3.45rem, 7.5vw, 7rem)/.94 var(--sans); letter-spacing: -.052em; color: #4444a6; background: linear-gradient(110deg,#2159a4 2%,#404ca9 46%,#783c9f 95%); background-clip: text; -webkit-text-fill-color: transparent; }
+.home-link, .wordmark { color: #4444a6; background: linear-gradient(110deg,#2159a4 2%,#404ca9 46%,#783c9f 95%); background-clip: text; -webkit-text-fill-color: transparent; }
+.wordmark { display: block; width: fit-content; margin: 0 auto .46rem; font: 780 clamp(3.45rem, 7.5vw, 7rem)/.94 var(--sans); letter-spacing: -.052em; }
 .paper-title { display: block; max-width: 23em; margin: auto; text-wrap: balance; }
 .authors { max-width: 65rem; margin: 1.3rem auto 0; font: 550 clamp(1.06rem,1.5vw,1.25rem)/1.5 var(--sans); text-wrap: balance; }
 .authors > span, .affiliations > span { display: inline-block; max-width: 100%; }
@@ -51,23 +50,25 @@ sup { color: #655998; font: 650 .64em/0 var(--sans); margin-left: .05em; }
 .affiliations > span:not(:last-child)::after { content: " ·"; margin-inline: .1rem; }
 .contribution { margin-top: .35rem; color: var(--muted); font-size: .87rem; }
 .institution-marks {
-  display: grid;
-  grid-template-columns: minmax(0, 2.08fr) minmax(0, .78fr) minmax(0, 1.38fr) repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: .6rem clamp(.9rem, 2vw, 1.8rem);
-  width: min(100%, 68rem);
-  margin: 1.1rem auto 0;
+  gap: .5rem .875rem;
+  max-width: 100%;
+  margin: .95rem auto 0;
   padding: 0;
   list-style: none;
 }
-.institution-marks a { display: grid; place-items: center; min-height: 3rem; border-radius: .25rem; }
-.institution-marks img { display: block; width: 100%; height: 2.65rem; object-fit: contain; }
-.lab-and-department { display: flex; align-items: center; justify-content: center; gap: .45rem; }
-.lab-and-department a:first-child { flex: 0 0 3.25rem; }
-.lab-and-department a:last-child { flex: 1 1 auto; min-width: 0; }
-.senad-mark { max-width: 7rem; }
-.institution-marks .seal-and-name { display: flex; justify-content: center; align-items: center; gap: .42rem; font-size: .83rem; font-weight: 620; line-height: 1.15; text-align: left; text-decoration: none; color: var(--ink); }
-.seal-and-name img { width: 2.4rem; height: auto; flex: 0 0 auto; }
+.institution-marks li { flex: none; }
+.institution-marks a { display: flex; align-items: center; min-height: 2.5rem; border-radius: .25rem; }
+.institution-marks img { display: block; width: auto; height: 1.82rem; }
+.lab-and-department { display: flex; align-items: center; gap: .32rem; }
+.lab-and-department a:first-child img { height: 2.3rem; }
+.institution-marks .senad-mark { height: 1.3rem; }
+.institution-marks img[alt="Peking University"] { height: 2.2rem; }
+.institution-marks .seal-and-name { gap: .38rem; font-size: .83rem; font-weight: 620; line-height: 1.15; white-space: nowrap; text-align: left; text-decoration: none; color: var(--ink); }
+.seal-and-name img { width: 2.25rem; height: 2.25rem; flex: none; }
 .resource-links { justify-content: center; gap: .55rem; margin-top: 1.4rem; }
 .resource-links a { min-height: 2.65rem; padding: .45rem 1.04rem; display: inline-flex; align-items: center; justify-content: center; gap: .52rem; font-size: 1rem; font-weight: 625; color: #27293c; border: 1px solid #cdd1dc; border-radius: .48rem; text-decoration: none; background: white; }
 .resource-links a:hover { background: #eeeff9; border-color: #aaa9c6; }
@@ -130,13 +131,8 @@ pre { overflow: auto; padding: 1.15rem 1.35rem; border-radius: .5rem; background
 #copy-status { display: block; color: var(--muted); font-size: .92rem; }
 footer { width: var(--page); margin: 0 auto; padding: 1.25rem 0 2rem; color: var(--muted); font-size: .92rem; }
 footer a { color: inherit; }
-@media(max-width: 900px) {
-  .lab-and-department { flex-direction: column; gap: .12rem; }
-  .lab-and-department a:first-child, .lab-and-department a:last-child { flex: none; min-height: auto; }
-  .lab-and-department a:first-child { width: 2.45rem; }
-  .lab-and-department a:last-child { width: 100%; }
-  .lab-and-department img { max-height: 1.8rem; }
-  .institution-marks { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 30rem); gap: .25rem 1.1rem; }
+@media(max-width: 1020px) {
+  .institution-marks { max-width: 37rem; }
 }
 @media(max-width: 710px) {
   .masthead-inner { min-height: 3.25rem; }
@@ -151,16 +147,17 @@ footer a { color: inherit; }
   .paper-film video, .film-cover { border-radius: .45rem; }
 }
 @media(max-width: 530px) {
-  .institution-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 23rem); margin-top: .75rem; gap: .18rem .8rem; }
-  .institution-marks a { min-height: 2.65rem; }
-  .institution-marks img { height: 2.15rem; }
-  .institution-marks .seal-and-name { font-size: .8rem; }
-  .institution-marks .seal-and-name img { width: 2.05rem; height: auto; }
+  .institution-marks { max-width: 25rem; margin-top: .7rem; gap: .35rem .75rem; }
+  .institution-marks a { min-height: 2.1rem; }
+  .institution-marks img { height: 1.42rem; }
+  .lab-and-department a:first-child img { height: 1.75rem; }
+  .institution-marks .senad-mark { height: 1rem; }
+  .institution-marks img[alt="Peking University"] { height: 1.78rem; }
+  .institution-marks .seal-and-name { gap: .3rem; font-size: .8rem; }
+  .institution-marks .seal-and-name img { width: 1.86rem; height: 1.86rem; }
   body { font-size: 1rem; }
   .masthead-inner { gap: .55rem; }
-  .home-link { font-size: 1.02rem; gap: .28rem; }
-  .brand-icon { width: 1.4rem; height: 1.4rem; border-radius: .32rem; }
-  .brand-icon img { width: 1.05rem; height: 1.05rem; }
+  .home-link { font-size: 1.2rem; }
   .section-nav { gap: .75rem; }
   .section-nav a { font-size: .88rem; }
   .section-nav a:first-child { display: none; }
@@ -189,5 +186,10 @@ footer a { color: inherit; }
   .citation-box pre { padding: 2.8rem .8rem .85rem; }
   pre { font-size: .82rem; }
 }
+@media(max-width: 350px) {
+  .institution-marks { column-gap: .62rem; }
+  .lab-and-department a:last-child img { height: 1.28rem; }
+  .institution-marks .senad-mark { height: .94rem; }
+}
 @media(prefers-reduced-motion: reduce) { .play-symbol { transition: none; } }
-@media(forced-colors: active) { .wordmark { background: none; -webkit-text-fill-color: CanvasText; } }
+@media(forced-colors: active) { .home-link, .wordmark { background: none; -webkit-text-fill-color: currentColor; } .home-link { color: LinkText; } }
