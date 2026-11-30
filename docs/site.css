@@ -52,16 +52,19 @@ sup { color: #655998; font: 650 .64em/0 var(--sans); margin-left: .05em; }
 .contribution { margin-top: .35rem; color: var(--muted); font-size: .87rem; }
 .institution-marks {
   display: grid;
-  grid-template-columns: minmax(0, 1.42fr) minmax(0, .78fr) minmax(0, 1.38fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 2.08fr) minmax(0, .78fr) minmax(0, 1.38fr) repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: .6rem clamp(.9rem, 2vw, 1.8rem);
-  width: min(100%, 64rem);
+  width: min(100%, 68rem);
   margin: 1.1rem auto 0;
   padding: 0;
   list-style: none;
 }
 .institution-marks a { display: grid; place-items: center; min-height: 3rem; border-radius: .25rem; }
 .institution-marks img { display: block; width: 100%; height: 2.65rem; object-fit: contain; }
+.lab-and-department { display: flex; align-items: center; justify-content: center; gap: .45rem; }
+.lab-and-department a:first-child { flex: 0 0 3.25rem; }
+.lab-and-department a:last-child { flex: 1 1 auto; min-width: 0; }
 .senad-mark { max-width: 7rem; }
 .institution-marks .seal-and-name { display: flex; justify-content: center; align-items: center; gap: .42rem; font-size: .83rem; font-weight: 620; line-height: 1.15; text-align: left; text-decoration: none; color: var(--ink); }
 .seal-and-name img { width: 2.4rem; height: auto; flex: 0 0 auto; }
@@ -128,6 +131,11 @@ pre { overflow: auto; padding: 1.15rem 1.35rem; border-radius: .5rem; background
 footer { width: var(--page); margin: 0 auto; padding: 1.25rem 0 2rem; color: var(--muted); font-size: .92rem; }
 footer a { color: inherit; }
 @media(max-width: 900px) {
+  .lab-and-department { flex-direction: column; gap: .12rem; }
+  .lab-and-department a:first-child, .lab-and-department a:last-child { flex: none; min-height: auto; }
+  .lab-and-department a:first-child { width: 2.45rem; }
+  .lab-and-department a:last-child { width: 100%; }
+  .lab-and-department img { max-height: 1.8rem; }
   .institution-marks { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 30rem); gap: .25rem 1.1rem; }
 }
 @media(max-width: 710px) {
