@@ -6,10 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UnloadBench · Episode replay</title>
 <style>
-  :root { color-scheme:light; font:16px/1.45 "Barlow","Segoe UI",Arial,sans-serif; color:#18201d; background:#f6f7ef }
+  @font-face { font-family:"Source Sans"; src:url("fonts/source-sans-3-latin.woff2") format("woff2"); font-weight:200 900; font-display:swap }
+  :root { color-scheme:light; --sans:"Source Sans","Segoe UI",Arial,sans-serif; font:16px/1.45 var(--sans); color:#18201d; background:#f6f7ef }
   * { box-sizing:border-box } body { margin:0 } main { max-width:860px; margin:auto; padding:clamp(14px,3vw,38px) }
   header { margin-bottom:12px } .eyebrow { font:600 12px/1.4 monospace; letter-spacing:.08em; text-transform:uppercase; color:#526155 }
-  h1 { font:normal clamp(27px,4.8vw,46px)/1 Georgia,serif; margin:9px 0 } p { margin:4px 0 }
+  h1 { font:680 clamp(27px,4.8vw,46px)/1.08 var(--sans); letter-spacing:-.03em; margin:9px 0 } p { margin:4px 0 }
   .panel { border:1px solid #b4c0b7; background:#edf0e8 } canvas { display:block; width:100%; aspect-ratio:1.85; }
   .controls { display:flex; align-items:center; gap:12px; padding:10px 12px; border-top:1px solid #b4c0b7; background:#fafbf6 }
   button,select { min-height:34px; border:1px solid #819082; font:inherit; border-radius:3px; padding:3px 10px; background:white; color:inherit }
