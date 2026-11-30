@@ -129,7 +129,7 @@ pre { overflow: auto; padding: 1.15rem 1.35rem; border-radius: .5rem; background
 #copy-status { display: block; color: var(--muted); font-size: .92rem; }
 footer { width: var(--page); margin: 0 auto; padding: 1.25rem 0 2rem; color: var(--muted); font-size: .92rem; }
 footer a { color: inherit; }
-@media(max-width: 1020px) {
+@media(max-width: 1060px) {
   .institution-marks { max-width: 37rem; }
 }
 @media(max-width: 710px) {
