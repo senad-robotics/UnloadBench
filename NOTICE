@@ -21,8 +21,24 @@ UnloadBench dock, mast camera and carton reference renders.
 Credit: The UnloadBench Authors. License: CC BY 4.0.
 https://creativecommons.org/licenses/by/4.0/
 
+Manuscript and supplementary video illustrations
+benchmark-overview.webp reproduces Figure 1 of the UnloadBench manuscript.
+real-load.webp and matched-layout.webp reproduce its shifted-load comparison.
+SENAD provided the deployment photograph. Shipping labels were blurred in
+the stand-alone web image. The paired simulation illustrates a test scene
+of comparable difficulty. The UnloadBench authors produced the simulation renders.
+benchmark-film.mp4 is an excerpt from the authors' supplementary video,
+and benchmark-film-poster.webp is a frame from that excerpt. The video
+retains the original institutional credits and playback-speed annotations.
+For separate reuse of manuscript photographs, illustrations or video,
+consult the corresponding rights holders.
+
 Barlow fonts
 Copyright 2017 The Barlow Project Authors. SIL Open Font License 1.1.
 https://github.com/jpt/barlow
 See docs/assets/FONT-LICENSE.txt for the license text.
 
+
+Source Serif 4 and Source Sans 3
+Adobe and the font project authors. SIL Open Font License 1.1.
+See docs/assets/fonts/source-serif-4-OFL.txt and source-sans-3-OFL.txt.

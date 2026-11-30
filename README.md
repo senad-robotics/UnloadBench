@@ -14,12 +14,17 @@
 
 | Component | Input | Output |
 | --- | --- | --- |
+| [Official policy interface](docs/submissions.md) | Your containerized policy, running on observations from the evaluator | A local interface check and a route to request an audited run on the paper’s benchmark |
 | [Scene tools](docs/scenes.md) | A local copy of the test scene geometry archive | A list of scenes, geometry views, or a USDA file for a selected scene |
 | [CPU development simulator](#run-a-development-episode) | A bundled truck or pallet example and a Python policy | A physically simulated episode record, motion replay, and local scores |
 | [Offline evaluator](docs/scoring.md) | Episode records from your own simulator or evaluation system, with an optional manifest | Per-episode, per-tier, per-task and overall UBS and effective cases per hour |
 | [Depth pick baseline](baselines/depth_pick.py) | World-frame sensor points from the truck or pallet | A candidate suction point and surface normal |
 | [LeRobot ACT adapter](baselines/lerobot_act.py) | A local ACT checkpoint and matching camera/state observations | A sequence of predicted actions |
 | [Four robot profiles](robots/README.md) | A bundled profile or your own profile JSON | Resolved FANUC arm URDF, visual and collision geometry, and joint names |
+
+## Compare your policy with the paper
+
+Start with the example depth policy, then plug in your model and request an evaluation by container image digest. The project runs the policy on the main-track M-710iD/70 truck unloader and R-2000iC/165F pallet cell with the same workload and audit used for the paper. The interface also accepts low-level joint and gripper commands from end-to-end policies. [Policy submission guide](docs/submissions.md) · [Published results and comparison conditions](docs/paper-comparison.md)
 
 ## Explore the 1,000 test scenes
 

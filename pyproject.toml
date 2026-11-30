@@ -13,6 +13,7 @@ license-files = ["LICENSE", "NOTICE", "LICENSES/PolyForm-Noncommercial-1.0.0.txt
 
 [project.optional-dependencies]
 render = ["numpy>=1.24", "Pillow>=9.1"]
+policy = ["numpy>=1.24"]
 
 [project.urls]
 "License terms" = "https://polyformproject.org/licenses/noncommercial/1.0.0"
@@ -21,4 +22,4 @@ render = ["numpy>=1.24", "Pillow>=9.1"]
 unloadbench = "unloadbench.cli:main"
 
 [tool.setuptools]
-packages = ["unloadbench", "scene_tools"]
+packages = ["unloadbench", "scene_tools", "unloadbench_policy"]
