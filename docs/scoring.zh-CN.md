@@ -1,6 +1,6 @@
 # 给回合记录评分
 
-[English](scoring.md)
+[English](scoring.md) · [项目说明](../README.zh-CN.md) · [测试场景指南](scenes.zh-CN.md)
 
 在仓库根目录运行：
 

@@ -15,6 +15,8 @@ data in this release are offered under Creative Commons Attribution-
 NonCommercial 4.0 International (CC BY-NC 4.0).
 https://creativecommons.org/licenses/by-nc/4.0/
 
+The separately downloadable test geometry and baked materials have their own terms. For this edition, 817 procedural scenes and the team’s baked maps are for noncommercial research, with prior written permission required for redistribution. The 183 SCD-derived scenes are licensed under CC BY-NC-SA 4.0. See LICENSES/Scene-Research-Terms.txt and docs/scenes.md.
+
 Component-specific terms
 * FANUC arm descriptions and meshes in robots/models/ retain Apache-2.0.
   Each model directory contains its license and attribution.
@@ -39,5 +41,6 @@ PolyForm Noncommercial License 1.0.0。具体使用范围以许可原文为准�
 
 FANUC 机械臂描述和网格保留 Apache-2.0。三张参考渲染图保留 CC BY 4.0，
 署名 The UnloadBench Authors。Barlow 字体保留 SIL OFL 1.1。外部依赖适用各自许可。
+单独下载的测试数据和材质采用独立许可。本次的 817 个自有场景和团队烘焙贴图仅供非商业研究，再分发须获书面许可。183 个 SCD 衍生场景适用 CC BY-NC-SA 4.0。详见 LICENSES/Scene-Research-Terms.txt 与 docs/scenes.zh-CN.md。
 此前已经授予的旧版许可继续有效。署名和第三方来源见 NOTICE。
 

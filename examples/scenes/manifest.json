@@ -1,0 +1,17 @@
+{
+  "license": "CC-BY-NC-4.0",
+  "scenes": [
+    {
+      "scene": "A_public_dock",
+      "task": "A",
+      "tier": 0,
+      "items": 2
+    },
+    {
+      "scene": "B_public_stack",
+      "task": "B",
+      "tier": 0,
+      "items": 2
+    }
+  ]
+}

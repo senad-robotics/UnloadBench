@@ -4,7 +4,7 @@
 
 **How much cargo can a robot unload, and what happens to the stack it leaves behind?** UnloadBench evaluates truck unloading and pallet depalletizing in closed-loop simulation. The robot acts on its own sensors. The benchmark verifies deliveries, tracks cargo movement and damage, and audits the robot's motion.
 
-[Project website](https://senad-robotics.github.io/UnloadBench/?lang=en) · [Scoring guide](docs/scoring.md) · [Baselines](baselines/README.md) · [Robot profiles](robots/README.md)
+[Project website](https://senad-robotics.github.io/UnloadBench/?lang=en) · [Test scene guide](docs/scenes.md) · [Scoring guide](docs/scoring.md) · [Baselines](baselines/README.md) · [Robot profiles](robots/README.md)
 
 ![Isaac Sim reference render of a suction-equipped robot facing a wall of cartons at the open door of a truck.](docs/assets/dock.webp)
 
@@ -14,12 +14,86 @@
 
 | Component | Input | Output |
 | --- | --- | --- |
+| [Scene tools](docs/scenes.md) | A local copy of the test scene geometry archive | A list of scenes, geometry views, or a USDA file for a selected scene |
+| [CPU development simulator](#run-a-development-episode) | A bundled truck or pallet example and a Python policy | A physically simulated episode record, motion replay, and local scores |
 | [Offline evaluator](docs/scoring.md) | Episode records from your own simulator or evaluation system, with an optional manifest | Per-episode, per-tier, per-task and overall UBS and effective cases per hour |
 | [Depth pick baseline](baselines/depth_pick.py) | World-frame sensor points from the truck or pallet | A candidate suction point and surface normal |
 | [LeRobot ACT adapter](baselines/lerobot_act.py) | A local ACT checkpoint and matching camera/state observations | A sequence of predicted actions |
 | [Four robot profiles](robots/README.md) | A bundled profile or your own profile JSON | Resolved FANUC arm URDF, visual and collision geometry, and joint names |
 
-The full benchmark defines **1,000 frozen simulated test scenes** across two task families and four difficulty tiers. Task A uses a mobile FANUC M-710iD/70 unloader for trucks and containers. Task B uses a FANUC R-2000iC/165F pallet cell. The M-20iD/35 and CRX-30iA profiles support both tasks as extensions.
+## Explore the 1,000 test scenes
+
+The test set contains **500 truck and container unloading scenes** (task A) and **500 pallet depalletizing scenes** (task B). Each task has 125 scenes in each of four difficulty tiers. Of the 1,000 layouts, 817 were generated procedurally and 183 were reconstructed from SCD carton annotations. The geometry archive covers the test split only.
+
+Browse a top-down preview of every test scene in the catalog, or download all 1,000 geometries into the repository root. The optional material pack supplies baked colour and normal maps for textured views. [Browse all scenes](https://senad-robotics.github.io/UnloadBench/catalog.html?lang=en) · [Download scenes.json.gz](https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz) · [Download materials.zip](https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip) · [Scene guide](docs/scenes.md) · [Material guide](docs/materials.md)
+
+With Python 3.10 or later, install the rendering dependencies, then list three truck scenes, render one truck scene, and export one pallet scene to USD.
+
+```sh
+python -m pip install numpy Pillow
+python -m scene_tools --data scenes.json.gz list --task truck --limit 3
+python -m scene_tools --data scenes.json.gz render truck-0001 --out renders/truck
+python -m scene_tools --data scenes.json.gz export pallet-0001 --out pallet.usda
+```
+
+In the full Isaac Sim evaluation, task A uses a mobile FANUC M-710iD/70 unloader. Task B uses a FANUC R-2000iC/165F pallet cell. The M-20iD/35 and CRX-30iA profiles support both tasks as extensions.
+
+## Run a development episode
+
+The CPU development simulator uses PyBullet, a fixed-base FANUC M-20iD/35 and an overhead depth camera. It advances rigid-body dynamics and measures where cargo lands. The two bundled example scenes let you compare policies locally. Official evaluation uses the Isaac Sim protocol and its motion and cargo audits.
+
+### 1. Load a public scene
+
+From this checkout, use a Python 3.10 environment on Linux x86-64 and install the development dependencies. Each scene defines a source area, cartons, and a destination zone. Inspect or edit a copy of the [truck scene](examples/scenes/truck.json) or [pallet scene](examples/scenes/pallet.json).
+
+```sh
+python -m pip install -r devsim/requirements.txt
+```
+
+### 2. Choose a policy
+
+The [bundled policy](devsim/policies.py) is ready to run. To try your own rule, save the following as `my_policy.py` in the repository root. This example uses the bundled target selector and stops if it would pick within 3 cm of the source boundary.
+
+```python
+from devsim.policies import pick as reference_pick
+
+def pick(observation):
+    action = reference_pick(observation)
+    if action["type"] == "pick":
+        x, y = action["point"][:2]
+        cx, cy = observation["source"]["center_xy"]
+        width, depth = observation["source"]["size_xy"]
+        if abs(x - cx) > width / 2 - 0.03 or abs(y - cy) > depth / 2 - 0.03:
+            return {"type": "stop"}
+    return action
+```
+
+The runner calls the policy again after each attempt with observed world-frame points in metres, workspace bounds, joint positions, and the remaining attempt budget. A policy returns `{"type": "pick", "point": [x, y, z]}` or `{"type": "stop"}`. Select the example above with `--policy my_policy:pick`.
+
+### 3. Simulate both tasks
+
+Run the reference policy on both scenes. The arm moves under joint control, suction requires contact, and the evaluator checks the cargo position in the destination zone. Use a fresh output folder when comparing policies.
+
+```sh
+python -m devsim.run --scene examples/scenes/truck.json --policy devsim.policies:pick --out runs/ep_truck.json --replay runs/truck-replay.json
+python -m devsim.run --scene examples/scenes/pallet.json --policy devsim.policies:pick --out runs/ep_pallet.json --replay runs/pallet-replay.json
+```
+
+### 4. Inspect the motion
+
+Build a self-contained replay from a recorded trajectory and open `runs/truck.html` in a browser. Use `pallet.json` and `pallet-replay.json` to inspect the pallet episode.
+
+```sh
+python -m devsim.replay --scene examples/scenes/truck.json --replay runs/truck-replay.json --out runs/truck.html
+```
+
+### 5. Score the recorded episodes
+
+```sh
+python -m unloadbench score runs --manifest examples/scenes/manifest.json
+```
+
+The scorer reads the generated `ep_*.json` files and reports overall and per-task UBS and eCPH. The manifest keeps both expected scenes in the denominator if an episode is missing. [Metric definitions and record format](docs/scoring.md)
 
 ## Score two sample episodes
 
@@ -50,9 +124,9 @@ For a learned baseline, the ACT adapter uses LeRobot 0.4.4 to apply your checkpo
 
 ## Release scope and attribution
 
-This distribution includes the offline scorer, synthetic examples, baseline inference code and public arm models. The full simulator, official motion planner, held-out scenes, training data and policy weights are outside this distribution. The reference renders depict simulated scenes. The sample scores illustrate arithmetic and carry no claim of measured robot performance.
+This checkout includes tools for the test geometry archive, the CPU simulator and its two examples, the replay tool, the offline scorer, synthetic scoring records, baseline inference code, and arm models. The project maintains the full Isaac Sim evaluation pipeline, official motion planner, training data and policy weights separately. The three reference images were rendered in Isaac Sim.
 
 - **Project code.** The team's evaluator, baseline adapters and robot inspection tools in this distribution are licensed under PolyForm Noncommercial 1.0.0. Commercial use of this version requires separate permission from the rights holder. Existing license grants for earlier versions continue to apply. [Package terms](LICENSE) · [Notices](NOTICE) · [Baseline provenance](baselines/README.md#provenance) · [Profile provenance](robots/README.md#provenance)
 - **FANUC arm descriptions and meshes** retain the Apache License 2.0. Each model directory includes FANUC's license and a notice describing the UnloadBench modifications. [Robot models](robots/README.md)
 - **New documentation, synthetic example records and robot profile JSON files** are licensed under CC BY-NC 4.0. The reference renders are credited to the UnloadBench Authors under CC BY 4.0. The Barlow web font has its own license. [Example attribution](examples/NOTICE.md) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) · [Render license](https://creativecommons.org/licenses/by/4.0/) · [Font license](docs/assets/FONT-LICENSE.txt)
-- The full benchmark uses some carton layouts derived from SCD annotations. The source photographs and those derived layouts are outside this distribution.
+- **Download terms.** The 817 project-generated scenes in this download and the newly baked material pack are for noncommercial research. Redistribution requires the rights holder’s prior written permission. The 183 SCD-derived scenes retain CC BY-NC-SA 4.0, including redistribution under its conditions. Prior valid grants remain in effect. [Scene terms and attribution](docs/scenes.md) · [Material terms](docs/materials.md)

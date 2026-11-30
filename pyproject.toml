@@ -5,11 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "unloadbench"
 version = "1.7.0"
-description = "Offline scoring for the UnloadBench robotics benchmark"
+description = "Scene tools and offline scoring for the UnloadBench robotics benchmark"
 requires-python = ">=3.10"
 authors = [{name = "The UnloadBench Authors"}]
 license = "PolyForm-Noncommercial-1.0.0"
-license-files = ["LICENSE", "NOTICE", "LICENSES/PolyForm-Noncommercial-1.0.0.txt", "LICENSES/Apache-2.0.txt"]
+license-files = ["LICENSE", "NOTICE", "LICENSES/PolyForm-Noncommercial-1.0.0.txt", "LICENSES/Apache-2.0.txt", "LICENSES/Scene-Research-Terms.txt"]
+
+[project.optional-dependencies]
+render = ["numpy>=1.24", "Pillow>=9.1"]
 
 [project.urls]
 "License terms" = "https://polyformproject.org/licenses/noncommercial/1.0.0"
@@ -18,4 +21,4 @@ license-files = ["LICENSE", "NOTICE", "LICENSES/PolyForm-Noncommercial-1.0.0.txt
 unloadbench = "unloadbench.cli:main"
 
 [tool.setuptools]
-packages = ["unloadbench"]
+packages = ["unloadbench", "scene_tools"]

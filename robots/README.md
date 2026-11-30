@@ -1,6 +1,6 @@
 # Robot profiles
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [Project overview](../README.md) · [Baselines](../baselines/README.md)
 
 Each profile names the robot's task families, arm URDF, base and tool frames, base type, end effector, place target, and sensor names and mounts. Model files include the arm's kinematics, visual meshes and collision meshes. Cell descriptors describe the benchmark mounting and sensor setup. The included arm URDFs can be loaded in a URDF-compatible viewer.
 
@@ -29,3 +29,5 @@ Each model directory contains FANUC's Apache 2.0 license and an UnloadBench modi
 | `inspect_model.py`, `__init__.py` | Profile loading, mesh/frame validation, CLI and package marker written for this distribution. |
 
 The team's inspection tools use PolyForm Noncommercial 1.0.0. The new profile JSON files and this document use CC BY-NC 4.0. The third-party FANUC arm descriptions and meshes retain Apache 2.0. [Package terms](../LICENSE)
+
+The sensor records include the original mount-relative position and orientation, model and available lens, range, timing and stereo geometry. For RGB-D sensors, `px` is width and height, `fov_deg` is horizontal and vertical field of view in degrees, `range` and `baseline` use metres, and time fields use seconds.

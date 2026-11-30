@@ -16,32 +16,157 @@
     {
       "name": "mast_rgbd",
       "kind": "rgbd",
-      "mount": "base"
+      "mount": "base",
+      "pose": [
+        -0.895,
+        0.05,
+        2.05,
+        0.0,
+        15.0,
+        0.0
+      ],
+      "model": "fm855_like",
+      "px": [
+        1280,
+        960
+      ],
+      "fov_deg": [
+        60,
+        46.8
+      ],
+      "range": [
+        0.8,
+        4.5
+      ],
+      "baseline": 0.1,
+      "capture_s": 0.0667,
+      "latency_s": 0.147
     },
     {
       "name": "wrist_rgbd",
       "kind": "rgbd",
-      "mount": "flange"
+      "mount": "flange",
+      "pose": [
+        -0.025,
+        0.19,
+        0.094,
+        -10.0,
+        0.0,
+        0.0
+      ],
+      "model": "gemini335_like",
+      "px": [
+        1280,
+        800
+      ],
+      "fov_deg": [
+        90,
+        64.0
+      ],
+      "range": [
+        0.26,
+        3.0
+      ],
+      "baseline": 0.05,
+      "capture_s": 0.0333
     },
     {
       "name": "lidar_top",
       "kind": "lidar",
-      "mount": "base"
+      "mount": "base",
+      "pose": [
+        -0.98,
+        0.0,
+        2.1905,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "model": "mid360_like"
     },
     {
       "name": "front_rgbd",
       "kind": "rgbd",
-      "mount": "base"
+      "mount": "base",
+      "pose": [
+        0.24,
+        0.0,
+        0.31,
+        0.0,
+        20.0,
+        0.0
+      ],
+      "model": "gemini335_like",
+      "px": [
+        1280,
+        800
+      ],
+      "fov_deg": [
+        90,
+        64.0
+      ],
+      "range": [
+        0.26,
+        3.0
+      ],
+      "baseline": 0.05,
+      "capture_s": 0.0333
     },
     {
       "name": "front_left_rgbd",
       "kind": "rgbd",
-      "mount": "base"
+      "mount": "base",
+      "pose": [
+        0.22,
+        0.31,
+        0.31,
+        0.0,
+        -15.0,
+        -20.0
+      ],
+      "model": "gemini335_like",
+      "px": [
+        1280,
+        800
+      ],
+      "fov_deg": [
+        90,
+        64.0
+      ],
+      "range": [
+        0.26,
+        3.0
+      ],
+      "baseline": 0.05,
+      "capture_s": 0.0333
     },
     {
       "name": "front_right_rgbd",
       "kind": "rgbd",
-      "mount": "base"
+      "mount": "base",
+      "pose": [
+        0.22,
+        -0.31,
+        0.31,
+        0.0,
+        -15.0,
+        20.0
+      ],
+      "model": "gemini335_like",
+      "px": [
+        1280,
+        800
+      ],
+      "fov_deg": [
+        90,
+        64.0
+      ],
+      "range": [
+        0.26,
+        3.0
+      ],
+      "baseline": 0.05,
+      "capture_s": 0.0333
     }
   ],
   "license": "CC-BY-NC-4.0"

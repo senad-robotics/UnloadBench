@@ -44,3 +44,5 @@ print(profile["tool_frame"], urdf_path)
 | [inspect_model.py](inspect_model.py)、[__init__.py](__init__.py) | 本次发布编写的配置加载、坐标系与网格检查、命令行接口和 Python 包标记。 |
 
 本次发布的项目原创检查脚本采用 PolyForm Noncommercial 1.0.0。四份机型配置 JSON 与新编写的说明文档采用 CC BY-NC 4.0。此前已经授予的许可继续有效。模型的上游来源与修改说明可在各机型目录中查阅。[FANUC 上游描述](https://github.com/FANUC-CORPORATION/fanuc_description) · [软件包许可证](../LICENSE) · [署名与第三方声明](../NOTICE)
+
+传感器配置保留原始安装位姿、型号，以及配置中给出的视场、量程、双目基线和采集时间。RGB-D 的 `px` 是宽和高，`fov_deg` 是水平与垂直视场角（度），`range` 和 `baseline` 单位为米，时间单位为秒。

@@ -1,6 +1,6 @@
 # Baselines
 
-English · [简体中文](README.zh-CN.md)
+English · [简体中文](README.zh-CN.md) · [Project overview](../README.md) · [Robot profiles](../robots/README.md)
 
 The depth baseline proposes one suction target for an observed load. It implements the UnloadBench v1.7.0 world-frame point-cloud rules. For a truck, it bins the scene by lateral position and height, keeps the closest surface per cell and selects the highest face in the front 5 cm layer. For a pallet, it bins by floor position, keeps the highest surface in each cell and selects the highest face. A connected, approximately rectangular patch in the depth grid is one candidate. These paths use NumPy and work on a CPU.
 

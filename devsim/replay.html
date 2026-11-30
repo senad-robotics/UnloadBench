@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- Copyright 2026 The UnloadBench Authors. Viewer code: PolyForm-Noncommercial-1.0.0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnloadBench · Episode replay</title>
+<style>
+  :root { color-scheme:light; font:16px/1.45 "Barlow","Segoe UI",Arial,sans-serif; color:#18201d; background:#f6f7ef }
+  * { box-sizing:border-box } body { margin:0 } main { max-width:860px; margin:auto; padding:clamp(14px,3vw,38px) }
+  header { margin-bottom:12px } .eyebrow { font:600 12px/1.4 monospace; letter-spacing:.08em; text-transform:uppercase; color:#526155 }
+  h1 { font:normal clamp(27px,4.8vw,46px)/1 Georgia,serif; margin:9px 0 } p { margin:4px 0 }
+  .panel { border:1px solid #b4c0b7; background:#edf0e8 } canvas { display:block; width:100%; aspect-ratio:1.85; }
+  .controls { display:flex; align-items:center; gap:12px; padding:10px 12px; border-top:1px solid #b4c0b7; background:#fafbf6 }
+  button,select { min-height:34px; border:1px solid #819082; font:inherit; border-radius:3px; padding:3px 10px; background:white; color:inherit }
+  button { min-width:73px; color:#f6f7ef; background:#25352c; cursor:pointer } input { min-width:40px; width:100%; accent-color:#395e48 }
+  output { font:13px monospace; white-space:nowrap; min-width:7em; text-align:right }
+  .notes { display:flex; flex-wrap:wrap; gap:6px 16px; padding:12px 0; font-size:14px }
+  .notes span:before { display:inline-block; width:9px; height:9px; background:var(--key); margin-right:5px; content:"" }
+  #result { font-variant-numeric:tabular-nums; font-weight:600 } #identity,details { font-size:13px;color:#526155; overflow-wrap:anywhere }
+  details { margin-top:16px } pre { white-space:pre-wrap; overflow-wrap:anywhere } :focus-visible { outline:3px solid #7753a0; outline-offset:2px }
+  @media(max-width:500px) { .controls { flex-wrap:wrap; gap:7px } .controls input { order:4; flex-basis:100% } output { margin-left:auto } canvas { aspect-ratio:1.4 } }
+</style>
+</head>
+<body><main>
+  <header><div class="eyebrow">UnloadBench / Episode replay</div><h1 id="heading">Development workcell</h1><p id="identity"></p></header>
+  <div class="panel">
+    <canvas id="view" aria-label="Recorded robot, suction pad and carton motion"></canvas>
+    <div class="controls">
+      <button type="button" id="play">Play</button>
+      <input id="scrub" type="range" aria-label="Trajectory frame" min="0" value="0">
+      <select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      <output id="clock" for="scrub"></output>
+    </div>
+  </div>
+  <div class="notes"><span style="--key:#c79768">Cartons</span><span style="--key:#7d8784">Source deck</span><span style="--key:#568c80">Destination</span></div>
+  <p id="result"></p>
+  <details><summary>Scene source and terms</summary><pre id="terms"></pre></details>
+  <details><summary>Robot geometry and license</summary><p>The renderer indexes FANUC collision mesh vertices at millimetre precision. The simulation uses the original collision geometry.</p><pre><!-- MODEL_NOTICE --></pre></details>
+</main>
+<script type="application/json" id="record">/* EPISODE_DATA */</script>
+<script type="application/json" id="meshes">/* MESH_DATA */</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const {scene, policy, frames, episode} = JSON.parse(get("record").textContent);
+const meshes = JSON.parse(get("meshes").textContent).map(m => ({
+  points:m.vertices_mm.map(v => v.map(x => x / 1000)), triangles:m.triangles
+}));
+const boxes = new Map(scene.boxes.map(box => [box.id,box.size]));
+const canvas = get("view"), ctx = canvas.getContext("2d"), scrub = get("scrub");
+const play = get("play"), speed = get("speed"), end = frames.at(-1).time_s;
+const task = scene.task === "A" ? "Truck unloading" : "Pallet depalletizing";
+get("heading").textContent = task;
+document.title = task + " · UnloadBench replay";
+get("identity").textContent = [scene.scene, policy, episode.simulator].join("  ·  ");
+const origin=scene.provenance, attribution=origin?.archive_attribution;
+get("terms").textContent = attribution
+    ? [origin.source_scene,origin.archive_url,origin.license,attribution.licenses[origin.source.kind],attribution.credit,
+       origin.source.sections && JSON.stringify(origin.source.sections,null,2),attribution.changes,origin.scope,
+       attribution.team_data_terms].filter(Boolean).join("\n\n")
+    : "UnloadBench development scene · " + (scene.license || "See the supplied scene record for terms.");
+get("result").textContent = "Episode result · " + episode.delivered + "/" + episode.items + " delivered · "
+    + episode.disturbed + " disturbed · " + episode.damaged + " damaged · " + (episode.valid ? "Valid" : "Invalid") + " development run";
+scrub.max = frames.length - 1;
+const identity = [0,0,0,1];
+const points = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+const boxTriangles = [0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7];
+const palette = {base:[75,83,78], arm:[235,168,41], pad:[51,63,60], source:[126,137,129], dest:[90,149,135], cargo:[204,151,96]};
+const camera = [.49,-.68,.55];
+const norm = v => { const l = Math.hypot(...v); return v.map(x => x/l); };
+const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const eye = norm(camera), right = norm([-eye[1],eye[0],0]), up = cross(eye,right);
+const light = norm([.15,-.48,.88]);
+function transform(vertices, pos, q) {
+  const [x,y,z,w] = q;
+  const matrix = [
+    [1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],
+    [2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],
+    [2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]
+  ];
+  return vertices.map(v => [dot(matrix[0],v)+pos[0],dot(matrix[1],v)+pos[1],dot(matrix[2],v)+pos[2]]);
+}
+const worldBounds = [[-.24,-.24,0],[.24,.24,.4]];
+for (const f of frames) {
+  worldBounds.push(f.tool_xyz, ...(f.link_poses || []).map(p => p[0]));
+  for (const box of f.boxes) worldBounds.push(box.center);
+}
+for (const area of [scene.source,scene.destination]) {
+  for (const [x,y,z] of points)
+    worldBounds.push([area.center_xy[0]+x*area.size_xy[0]/2,area.center_xy[1]+y*area.size_xy[1]/2,z<0?0:area.surface_z]);
+}
+const extent = axis => worldBounds.reduce(([lo,hi],p) => [Math.min(lo,dot(axis,p)),Math.max(hi,dot(axis,p))],[Infinity,-Infinity]);
+const [xl,xh]=extent(right), [yl,yh]=extent(up);
+let index=0, elapsed=0, previous=0, running=false, request=0;
+const layer=document.createElement("canvas"), pixels=layer.getContext("2d");
+let image, depthBuffer;
+function draw() {
+  const width=canvas.clientWidth, height=canvas.clientHeight;
+  const ratio=Math.min(2,devicePixelRatio || 1);
+  if (canvas.width !== Math.round(width*ratio) || canvas.height !== Math.round(height*ratio)) {
+    canvas.width=Math.round(width*ratio); canvas.height=Math.round(height*ratio);
+  }
+  if (!image || layer.width!==canvas.width || layer.height!==canvas.height) {
+    layer.width=canvas.width; layer.height=canvas.height;
+    image=pixels.createImageData(layer.width,layer.height);
+    depthBuffer=new Float32Array(layer.width*layer.height);
+  }
+  image.data.fill(0);
+  depthBuffer.fill(-Infinity);
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.clearRect(0,0,width,height);
+  const scale=Math.min(width/(xh-xl+.6),height/(yh-yl+.34));
+  const project=p => [width/2+(dot(right,p)-(xl+xh)/2)*scale,height/2-(dot(up,p)-(yl+yh)/2)*scale,dot(eye,p)];
+  const line=(a,b) => { ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); };
+  ctx.strokeStyle="#dbe1d7";ctx.lineWidth=1;ctx.beginPath();
+  for (let i=-10;i<=10;i++) {
+    line(project([i/4,-2.5,0]),project([i/4,2.5,0]));
+    line(project([-2.5,i/4,0]),project([2.5,i/4,0]));
+  }
+  ctx.stroke();
+  // Compare depth for every covered pixel, including where long links cross cargo and decks.
+  function triangle(A,B,C,n,color) {
+    const [ax,ay,az]=A,[bx,by,bz]=B,[cx,cy,cz]=C;
+    const area=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+    if (area>=0) return;
+    const xmin=Math.max(0,Math.floor(Math.min(ax,bx,cx))), xmax=Math.min(layer.width-1,Math.ceil(Math.max(ax,bx,cx)));
+    const ymin=Math.max(0,Math.floor(Math.min(ay,by,cy))), ymax=Math.min(layer.height-1,Math.ceil(Math.max(ay,by,cy)));
+    const length=Math.hypot(...n);
+    const shade=.65+.39*Math.max(0,dot(light,n)/length);
+    const [red,green,blue]=color.map(x=>Math.round(shade*x));
+    const du=(cy-ay)/area, dv=(ay-by)/area;
+    for (let y=ymin;y<=ymax;y++) {
+      let u=((xmin+.5-ax)*(cy-ay)-(y+.5-ay)*(cx-ax))/area;
+      let v=((bx-ax)*(y+.5-ay)-(by-ay)*(xmin+.5-ax))/area;
+      for (let x=xmin;x<=xmax;x++,u+=du,v+=dv) {
+        if (u<0 || v<0 || u+v>1) continue;
+        const z=az+u*(bz-az)+v*(cz-az), at=y*layer.width+x;
+        if (z<=depthBuffer[at]) continue;
+        depthBuffer[at]=z;
+        const i=4*at;
+        image.data[i]=red; image.data[i+1]=green; image.data[i+2]=blue; image.data[i+3]=255;
+      }
+    }
+  }
+  function submit(vertices,indices,color) {
+    const screen=vertices.map(p=>{const [x,y,z]=project(p);return [x*ratio,y*ratio,z];});
+    for (let i=0;i<indices.length;i+=3) {
+      const a=indices[i], b=indices[i+1], c=indices[i+2];
+      const A=screen[a], B=screen[b], C=screen[c];
+      if ((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]) >= 0) continue;
+      const u=vertices[b].map((p,j)=>p-vertices[a][j]), v=vertices[c].map((p,j)=>p-vertices[a][j]);
+      triangle(A,B,C,cross(u,v),color);
+    }
+  }
+  function cuboid(center,size,q,color) {
+    submit(transform(points.map(v=>v.map((n,i)=>n*size[i]/2)),center,q),boxTriangles,color);
+  }
+  for (const [area,color] of [[scene.source,palette.source],[scene.destination,palette.dest]])
+    cuboid([...area.center_xy,area.surface_z/2],[...area.size_xy,area.surface_z],identity,color);
+  const frame=frames[index];
+  if (frame.link_poses && meshes.length) {
+    const poses=[[[0,0,0],identity],...frame.link_poses];
+    meshes.forEach((mesh,i) => submit(transform(mesh.points,...poses[i]),mesh.triangles,i===0 || i>=5?palette.base:palette.arm));
+  }
+  cuboid([frame.tool_xyz[0],frame.tool_xyz[1],frame.tool_xyz[2]+.06],[.06,.06,.12],identity,palette.pad);
+  for (const box of frame.boxes) cuboid(box.center,boxes.get(box.id),box.orientation_xyzw,palette.cargo);
+  pixels.putImageData(image,0,0);
+  ctx.drawImage(layer,0,0,width,height);
+  scrub.value=index;
+  get("clock").textContent=frame.time_s.toFixed(2)+" / "+end.toFixed(2)+" s";
+}
+function pause() { running=false;cancelAnimationFrame(request);play.textContent="Play"; }
+function tick(now) {
+  elapsed=Math.min(end,elapsed+(now-previous)*Number(speed.value)/1000);
+  previous=now;
+  let next=index;
+  while (next+1<frames.length && frames[next+1].time_s<=elapsed) next++;
+  if (next!==index) {index=next;draw();}
+  if (elapsed>=end) pause(); else request=requestAnimationFrame(tick);
+}
+play.addEventListener("click",()=>{
+  if (running) {pause();return;}
+  if (elapsed>=end) {index=0;elapsed=frames[0].time_s;draw();}
+  previous=performance.now();running=true;play.textContent="Pause";request=requestAnimationFrame(tick);
+});
+scrub.addEventListener("input",()=>{pause();index=Number(scrub.value);elapsed=frames[index].time_s;draw();});
+if (frames.length<2) {play.disabled=true;scrub.disabled=true;}
+new ResizeObserver(draw).observe(canvas);
+draw();
+</script>
+</body></html>

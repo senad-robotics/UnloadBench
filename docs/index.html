@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#17201e">
-  <meta name="description" content="UnloadBench is a closed-loop simulation benchmark for robotic truck unloading and pallet depalletizing. Explore the tasks, evaluation scripts, baseline, and robot configurations.">
+  <meta name="description" content="UnloadBench evaluates truck unloading and pallet depalletizing across 1,000 test scenes. Inspect scene geometry, simulate two CPU examples, and score episode records.">
   <title>UnloadBench — Robotic unloading benchmark</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/barlow-semibold.woff" type="font/woff" crossorigin>
@@ -32,7 +32,7 @@
           <p class="kicker hero-kicker"><i></i><span data-text="heroKicker">Robotics research benchmark</span></p>
           <h1 id="hero-title"><span data-text="heroLine1">Robotic</span><span data-text="heroLine2">unloading,</span><em data-text="heroLine3">under test.</em></h1>
           <p class="hero-summary" data-text="heroSummary">UnloadBench measures how robots unload trucks, containers, and pallets in closed-loop simulation, using only their onboard sensors and state.</p>
-          <div class="hero-actions"><a class="button accent" href="https://github.com/senad-robotics/UnloadBench#readme" data-text="request">Explore the code</a><a class="hero-secondary" href="#benchmark" data-text="overview">Benchmark overview</a></div>
+          <div class="hero-actions"><a class="button accent" href="catalog.html?lang=en" data-lang-page="catalog.html" data-text="overview">Browse 1,000 scenes</a><a class="hero-secondary" href="#toolkit" data-text="request">Run a development episode</a></div>
         </div>
         <figure class="viewer">
           <div class="viewer-head"><span><i class="frame-icon" aria-hidden="true"></i><span data-text="viewLabel">Visual reference</span></span><span id="view-index" aria-hidden="true">01 / 03</span></div>
@@ -52,7 +52,7 @@
       <dl class="wrap stat-list">
         <div><dt data-text="taskFamilies">Task families</dt><dd>2</dd></div>
         <div><dt data-text="tiers">Difficulty tiers</dt><dd>4</dd></div>
-        <div><dt data-text="testScenes">Held-out test scenes</dt><dd>1,000</dd></div>
+        <div><dt data-text="testScenes">Test scenes</dt><dd>1,000</dd></div>
         <div><dt data-text="robots">Robot configurations</dt><dd>4</dd></div>
       </dl>
     </section>
@@ -67,11 +67,14 @@
             <h3 data-text="truckTitle">Truck &amp; container unloading</h3><p data-text="truckSummary">A mobile robot works from the open door into a densely packed load. Its view and reach change as cargo comes out.</p></article>
           <article><div class="task-tag"><span class="tile">B</span><span data-text="taskB">Task family B</span></div>
             <h3 data-text="palletTitle">Pallet depalletizing</h3><p data-text="palletSummary">A robot cell removes items from a pallet stack. Each pick changes which surfaces are exposed and which items still support the load.</p></article>
+          <article><h3 data-text="geometryTitle">Test scene geometry</h3><p data-text="geometrySummary">Each task has 500 scenes, with 125 in each of four difficulty tiers. Across both tasks, 817 layouts were generated procedurally and 183 were reconstructed from SCD carton annotations. The geometry archive covers the test split only.</p>
+            <div class="tool-links"><a href="catalog.html?lang=en" data-lang-page="catalog.html" data-text="catalogLink">View all layouts</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz" data-text="geometryDownload">Download 1,000 scenes</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip" data-text="materialsDownload">Download optional materials</a></div>
+            <div class="tool-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/docs/scenes.md" data-zh-file="docs/scenes.zh-CN.md" data-text="geometryGuide">Scene guide</a><a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/docs/materials.md" data-zh-file="docs/materials.zh-CN.md" data-text="materialsGuide">Material guide</a></div></article>
         </div>
       </div>
     </section>
     <section class="evaluation" id="evaluation" aria-labelledby="evaluation-heading"><div class="wrap">
-      <div class="evaluation-head"><p class="kicker dark-kicker"><i></i><span data-text="evalLabel">Evaluation protocol</span></p>
+      <div class="evaluation-head"><p class="kicker dark-kicker"><i></i><span data-text="evalLabel">Full benchmark protocol</span></p>
         <h2 id="evaluation-heading" data-text="evalTitle">What makes a good run?</h2></div>
       <div class="metrics">
         <article><div class="metric-name" aria-hidden="true">UBS</div><h3 data-text="ubsName">UnloadBench Score</h3><p data-text="ubsSummary">Verified deliveries earn credit. Disturbed or damaged items reduce the score. The ranking gives each difficulty tier equal weight.</p></article>
@@ -80,15 +83,23 @@
       </div></div>
     </section>
     <section id="toolkit" class="access" aria-labelledby="access-heading"><div class="wrap access-inner">
-      <div><p class="kicker dark-kicker"><i></i><span data-text="collaboration">Research toolkit</span></p>
-        <h2 id="access-heading"><span data-text="accessTitle">Run the</span> <em data-text="accessAccent">public tools.</em></h2>
-        <p class="tool-summary" data-text="accessSummary">Score episode records, run the baseline, and inspect the four public robot models. Start with the example records included in the repository.</p>
+      <div><p class="kicker dark-kicker"><i></i><span data-text="collaboration">Public development simulator</span></p>
+        <h2 id="access-heading"><span data-text="accessTitle">Run an</span> <em data-text="accessAccent">episode.</em></h2>
+        <p class="tool-summary" data-text="accessSummary">Try a policy on the two bundled CPU examples. PyBullet moves the arm and cargo, and the runner records the outcome for local scoring. Official runs use the Isaac Sim evaluation protocol.</p>
         <div class="tool-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/docs/scoring.md" data-zh-file="docs/scoring.zh-CN.md" data-text="scoringGuide">Scoring guide</a><a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/baselines/README.md" data-zh-file="baselines/README.zh-CN.md" data-text="baselineCode">Baselines</a><a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/robots/README.md" data-zh-file="robots/README.zh-CN.md" data-text="robotModels">Robot models</a></div>
-        <a class="button ink" id="quickstart-link" href="https://github.com/senad-robotics/UnloadBench#score-two-sample-episodes" data-text="quickstart">Open the quickstart</a></div>
-      <div class="sample">
-        <div class="sample-heading" data-text="sampleLabel">Python · repository root</div>
-        <pre><code>python -m unloadbench score examples/episodes.json --manifest examples/manifest.json</code></pre>
-        <div class="sample-result"><span data-text="sampleResult">Synthetic example output</span><strong>UBS 75.0 <b>·</b> eCPH 210.0</strong></div>
+        <div class="dev-actions"><a class="button ink" id="quickstart-link" href="https://github.com/senad-robotics/UnloadBench#run-a-development-episode" data-text="quickstart">Follow the quickstart</a><a href="assets/truck.json" download="truck.json" data-text="downloadScene">Download the truck example</a></div></div>
+      <div class="sample runbook">
+        <div class="sample-heading" data-text="sampleLabel">From scene to score</div>
+        <div class="step-nav" role="group" aria-label="Development workflow" data-aria="workflowLabel">
+          <button type="button" data-step="scene" aria-pressed="true" data-text="stepScene">Scene</button>
+          <button type="button" data-step="policy" aria-pressed="false" data-text="stepPolicy">Policy</button>
+          <button type="button" data-step="run" aria-pressed="false" data-text="stepRun">Run</button>
+          <button type="button" data-step="replay" aria-pressed="false" data-text="stepReplay">Replay</button>
+          <button type="button" data-step="score" aria-pressed="false" data-text="stepScore">Score</button>
+        </div>
+        <div class="step-panel" aria-live="polite"><h3 id="step-title">Choose a scene</h3>
+          <p id="step-description">Install the development runtime from the repository root. Both bundled examples define a source area, cartons, and a destination zone.</p>
+          <pre><code id="step-command">python -m pip install -r devsim/requirements.txt</code></pre></div>
       </div></div>
     </section>
   </main>
@@ -98,7 +109,8 @@
   </div><section class="wrap licenses" aria-labelledby="license-heading">
     <h2 id="license-heading" data-text="licenseHeading">Licenses and attribution</h2>
     <div><p><span data-text="codeRights">Original project code in this release is licensed under PolyForm Noncommercial 1.0.0.</span> <a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/LICENSE" data-text="codeLicense">Repository license</a></p>
-    <p><span data-text="dataRights">Public profile JSON files, synthetic example records, and newly written documentation use CC BY-NC 4.0.</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" data-text="dataLicense">Data and documentation license</a></p>
+    <p><span data-text="archiveRights">The 817 project-generated scenes in this download and the baked materials are for noncommercial research. Redistribution requires prior written permission. The 183 SCD-derived scenes retain CC BY-NC-SA 4.0, which permits redistribution under its conditions. Earlier valid grants continue to apply.</span> <a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/docs/scenes.md" data-zh-file="docs/scenes.zh-CN.md" data-text="sceneTerms">Scene terms and attribution</a></p>
+    <p><span data-text="dataRights">Public profile JSON files, synthetic example records, and newly written documentation use CC BY-NC 4.0.</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" data-text="dataLicense">Profile, example and documentation license</a></p>
     <p><span data-text="thirdPartyRights">FANUC arm descriptions and meshes retain Apache 2.0. The Barlow font uses the SIL Open Font License 1.1.</span> <a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/NOTICE" data-text="modelNotices">Model notices</a> · <a href="assets/FONT-LICENSE.txt" data-text="fontLicense">Font license</a></p>
     <p><span data-text="credit">The UnloadBench Authors provide the three simulation reference renders under CC BY 4.0. Images have been resized for display.</span> <a href="https://creativecommons.org/licenses/by/4.0/" data-text="renderLicense">Render license</a></p></div>
   </section></footer>

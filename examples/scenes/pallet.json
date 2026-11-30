@@ -1,0 +1,61 @@
+{
+  "scene": "B_public_stack",
+  "task": "B",
+  "tier": 0,
+  "seed": 73,
+  "license": "CC-BY-NC-4.0",
+  "description": "Two cartons stacked vertically at the centre of a pallet. Public development example.",
+  "robot": "ub_mobile_m20",
+  "source": {
+    "center_xy": [
+      1.05,
+      0.36
+    ],
+    "size_xy": [
+      0.72,
+      0.66
+    ],
+    "surface_z": 0.2
+  },
+  "destination": {
+    "center_xy": [
+      1,
+      -0.56
+    ],
+    "size_xy": [
+      0.72,
+      0.61
+    ],
+    "surface_z": 0.2
+  },
+  "boxes": [
+    {
+      "id": "stack_lower",
+      "center": [
+        1.04,
+        0.36,
+        0.275
+      ],
+      "size": [
+        0.2,
+        0.18,
+        0.15
+      ],
+      "mass": 0.7
+    },
+    {
+      "id": "stack_upper",
+      "center": [
+        1.04,
+        0.36,
+        0.41
+      ],
+      "size": [
+        0.16,
+        0.14,
+        0.12
+      ],
+      "mass": 0.4
+    }
+  ]
+}
