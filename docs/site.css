@@ -66,9 +66,7 @@ sup { color: #655998; font: 650 .64em/0 var(--sans); margin-left: .05em; }
 .lab-and-department { display: flex; align-items: center; gap: .32rem; }
 .lab-and-department a:first-child img { height: 2.3rem; }
 .institution-marks .senad-mark { height: 1.3rem; }
-.institution-marks img[alt="Peking University"] { height: 2.2rem; }
-.institution-marks .seal-and-name { gap: .38rem; font-size: .83rem; font-weight: 620; line-height: 1.15; white-space: nowrap; text-align: left; text-decoration: none; color: var(--ink); }
-.seal-and-name img { width: 2.25rem; height: 2.25rem; flex: none; }
+.institution-marks .university-lockup { height: 2.2rem; }
 .resource-links { justify-content: center; gap: .55rem; margin-top: 1.4rem; }
 .resource-links a { min-height: 2.65rem; padding: .45rem 1.04rem; display: inline-flex; align-items: center; justify-content: center; gap: .52rem; font-size: 1rem; font-weight: 625; color: #27293c; border: 1px solid #cdd1dc; border-radius: .48rem; text-decoration: none; background: white; }
 .resource-links a:hover { background: #eeeff9; border-color: #aaa9c6; }
@@ -152,9 +150,7 @@ footer a { color: inherit; }
   .institution-marks img { height: 1.42rem; }
   .lab-and-department a:first-child img { height: 1.75rem; }
   .institution-marks .senad-mark { height: 1rem; }
-  .institution-marks img[alt="Peking University"] { height: 1.78rem; }
-  .institution-marks .seal-and-name { gap: .3rem; font-size: .8rem; }
-  .institution-marks .seal-and-name img { width: 1.86rem; height: 1.86rem; }
+  .institution-marks .university-lockup { height: 1.78rem; }
   body { font-size: 1rem; }
   .masthead-inner { gap: .55rem; }
   .home-link { font-size: 1.2rem; }
