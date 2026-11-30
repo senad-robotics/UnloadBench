@@ -17,6 +17,10 @@ https://creativecommons.org/licenses/by-nc/4.0/
 The separately downloadable test geometry and baked materials have their own terms. For this edition, 817 procedural scenes and the team’s baked maps are for noncommercial research, with prior written permission required for redistribution. The 183 SCD-derived scenes are licensed under CC BY-NC-SA 4.0. See LICENSES/Scene-Research-Terms.txt and docs/scenes.md.
 
 Component-specific terms
+* The paper and supplementary material in docs/paper/UnloadBench.pdf are
+  licensed under Creative Commons Attribution-NonCommercial-NoDerivatives
+  4.0 International (CC BY-NC-ND 4.0).
+  https://creativecommons.org/licenses/by-nc-nd/4.0/
 * FANUC arm descriptions and meshes in robots/models/ retain Apache-2.0.
   Each model directory contains its license and attribution.
 * The three reference renders in docs/assets/ (dock.webp, mast.webp and
