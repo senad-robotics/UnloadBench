@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17201e">
+  <meta name="description" content="UnloadBench is a closed-loop simulation benchmark for robotic truck unloading and pallet depalletizing. Explore the tasks, evaluation scripts, baseline, and robot configurations.">
+  <title>UnloadBench — Robotic unloading benchmark</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/barlow-semibold.woff" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-text="skip">Skip to content</a>
+  <header id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top" data-aria="brandHome" aria-label="UnloadBench home"><img width="32" height="34" src="assets/mark.svg" alt="">UnloadBench</a>
+      <nav class="main-nav" data-aria="navigation" aria-label="Main navigation">
+        <a href="#benchmark" data-text="navBench">Benchmark</a><a href="#evaluation" data-text="navEval">Evaluation</a><a href="#toolkit" data-text="navAccess">Research toolkit</a>
+      </nav>
+      <div class="language" role="group" data-aria="language" aria-label="Page language">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh-CN" lang="zh-CN" aria-label="简体中文" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-intro">
+          <p class="kicker hero-kicker"><i></i><span data-text="heroKicker">Robotics research benchmark</span></p>
+          <h1 id="hero-title"><span data-text="heroLine1">Robotic</span><span data-text="heroLine2">unloading,</span><em data-text="heroLine3">under test.</em></h1>
+          <p class="hero-summary" data-text="heroSummary">UnloadBench measures how robots unload trucks, containers, and pallets in closed-loop simulation, using only their onboard sensors and state.</p>
+          <div class="hero-actions"><a class="button accent" href="https://github.com/senad-robotics/UnloadBench#readme" data-text="request">Explore the code</a><a class="hero-secondary" href="#benchmark" data-text="overview">Benchmark overview</a></div>
+        </div>
+        <figure class="viewer">
+          <div class="viewer-head"><span><i class="frame-icon" aria-hidden="true"></i><span data-text="viewLabel">Visual reference</span></span><span id="view-index" aria-hidden="true">01 / 03</span></div>
+          <div class="stage"><img id="reference-image" src="assets/dock.webp" width="1100" height="619" alt="Simulated dock view of a mobile unloading robot facing a wall of cartons inside a truck.">
+            <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
+          </div>
+          <div class="view-select" role="group" data-aria="referenceViews" aria-label="Choose a reference render">
+            <button data-view="dock" aria-pressed="true" type="button"><span class="view-dash"></span><span data-text="dock">Dock view</span></button>
+            <button data-view="mast" aria-pressed="false" type="button"><span class="view-dash"></span><span data-text="mast">Mast camera</span></button>
+            <button data-view="cargo" aria-pressed="false" type="button"><span class="view-dash"></span><span data-text="cargo">Cargo detail</span></button>
+          </div>
+          <figcaption id="reference-caption" aria-live="polite">Isaac Sim reference render from the loading dock.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="stats" data-aria="size" aria-label="Benchmark scale">
+      <dl class="wrap stat-list">
+        <div><dt data-text="taskFamilies">Task families</dt><dd>2</dd></div>
+        <div><dt data-text="tiers">Difficulty tiers</dt><dd>4</dd></div>
+        <div><dt data-text="testScenes">Held-out test scenes</dt><dd>1,000</dd></div>
+        <div><dt data-text="robots">Robot configurations</dt><dd>4</dd></div>
+      </dl>
+    </section>
+    <section id="benchmark" class="brief" aria-labelledby="brief-heading">
+      <div class="wrap split">
+        <div class="section-lead"><p class="kicker dark-kicker"><i></i><span data-text="scope">Benchmark scope</span></p>
+          <h2 id="brief-heading"><span data-text="scopeLine1">Two tasks.</span><br><em data-text="scopeLine2">One closed loop.</em></h2>
+          <p data-text="scopeSummary">A method chooses what to pick and how to move. After each action, it observes the scene again. The simulator independently verifies deliveries and tracks what happened to the surrounding load.</p>
+        </div>
+        <div class="task-list">
+          <article><div class="task-tag"><span class="tile">A</span><span data-text="taskA">Task family A</span></div>
+            <h3 data-text="truckTitle">Truck &amp; container unloading</h3><p data-text="truckSummary">A mobile robot works from the open door into a densely packed load. Its view and reach change as cargo comes out.</p></article>
+          <article><div class="task-tag"><span class="tile">B</span><span data-text="taskB">Task family B</span></div>
+            <h3 data-text="palletTitle">Pallet depalletizing</h3><p data-text="palletSummary">A robot cell removes items from a pallet stack. Each pick changes which surfaces are exposed and which items still support the load.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="evaluation" id="evaluation" aria-labelledby="evaluation-heading"><div class="wrap">
+      <div class="evaluation-head"><p class="kicker dark-kicker"><i></i><span data-text="evalLabel">Evaluation protocol</span></p>
+        <h2 id="evaluation-heading" data-text="evalTitle">What makes a good run?</h2></div>
+      <div class="metrics">
+        <article><div class="metric-name" aria-hidden="true">UBS</div><h3 data-text="ubsName">UnloadBench Score</h3><p data-text="ubsSummary">Verified deliveries earn credit. Disturbed or damaged items reduce the score. The ranking gives each difficulty tier equal weight.</p></article>
+        <article><div class="metric-name" aria-hidden="true">eCPH</div><h3 data-text="ecphName">Effective cases per hour</h3><p data-text="ecphSummary">Throughput accounts for robot time, cleanup after cargo damage, and the manual work needed to finish the remaining workload.</p></article>
+        <article class="audit"><div class="audit-glyph" aria-hidden="true"><svg viewBox="0 0 52 52" width="52" height="52" fill="none"><path d="M25 3 43 10v14c0 10-7 17-18 23C14 41 7 34 7 24V10z" stroke="currentColor" stroke-width="2.4"/><path d="m16 24 6.5 6.5 12-13" stroke="currentColor" stroke-width="3"/></svg></div><h3 data-text="auditName">Physical validity</h3><p data-text="auditSummary">The simulator audits robot and cargo motion throughout each episode. A failed physical audit gives the episode zero credit on both metrics.</p></article>
+      </div></div>
+    </section>
+    <section id="toolkit" class="access" aria-labelledby="access-heading"><div class="wrap access-inner">
+      <div><p class="kicker dark-kicker"><i></i><span data-text="collaboration">Research toolkit</span></p>
+        <h2 id="access-heading"><span data-text="accessTitle">Run the</span> <em data-text="accessAccent">public tools.</em></h2>
+        <p class="tool-summary" data-text="accessSummary">Score episode records, run the baseline, and inspect the four public robot models. Start with the example records included in the repository.</p>
+        <div class="tool-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/docs/scoring.md" data-zh-file="docs/scoring.zh-CN.md" data-text="scoringGuide">Scoring guide</a><a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/baselines/README.md" data-zh-file="baselines/README.zh-CN.md" data-text="baselineCode">Baselines</a><a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/robots/README.md" data-zh-file="robots/README.zh-CN.md" data-text="robotModels">Robot models</a></div>
+        <a class="button ink" id="quickstart-link" href="https://github.com/senad-robotics/UnloadBench#score-two-sample-episodes" data-text="quickstart">Open the quickstart</a></div>
+      <div class="sample">
+        <div class="sample-heading" data-text="sampleLabel">Python · repository root</div>
+        <pre><code>python -m unloadbench score examples/episodes.json --manifest examples/manifest.json</code></pre>
+        <div class="sample-result"><span data-text="sampleResult">Synthetic example output</span><strong>UBS 75.0 <b>·</b> eCPH 210.0</strong></div>
+      </div></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-wrap">
+    <a class="brand footer-brand" href="#top" data-aria="brandHome" aria-label="UnloadBench home"><img width="26" height="29" src="assets/mark.svg" alt="">UnloadBench</a>
+    <a class="repository" href="https://github.com/senad-robotics/UnloadBench"><span data-text="repo">Public repository</span> <span class="repo-icon" aria-hidden="true">GitHub</span></a>
+  </div><section class="wrap licenses" aria-labelledby="license-heading">
+    <h2 id="license-heading" data-text="licenseHeading">Licenses and attribution</h2>
+    <div><p><span data-text="codeRights">Original project code in this release is licensed under PolyForm Noncommercial 1.0.0.</span> <a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/LICENSE" data-text="codeLicense">Repository license</a></p>
+    <p><span data-text="dataRights">Public profile JSON files, synthetic example records, and newly written documentation use CC BY-NC 4.0.</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" data-text="dataLicense">Data and documentation license</a></p>
+    <p><span data-text="thirdPartyRights">FANUC arm descriptions and meshes retain Apache 2.0. The Barlow font uses the SIL Open Font License 1.1.</span> <a href="https://github.com/senad-robotics/UnloadBench/blob/HEAD/NOTICE" data-text="modelNotices">Model notices</a> · <a href="assets/FONT-LICENSE.txt" data-text="fontLicense">Font license</a></p>
+    <p><span data-text="credit">The UnloadBench Authors provide the three simulation reference renders under CC BY 4.0. Images have been resized for display.</span> <a href="https://creativecommons.org/licenses/by/4.0/" data-text="renderLicense">Render license</a></p></div>
+  </section></footer>
+</body>
+</html>
