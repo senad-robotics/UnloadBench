@@ -1,6 +1,6 @@
 # Rendering with the material pack
 
-[简体中文](materials.zh-CN.md) · [Project overview](../README.md) · [Scene geometry](scenes.md)
+[Project overview](../README.md) · [Scene geometry](scenes.md)
 
 The optional material pack adds carton markings, kraft fibres, parcel labels, tote lids, painted steel and worn floors to the test geometry. The authors baked 206 PNG maps from the procedural appearance model used in UnloadBench 1.7.0. Every printed label and surface pattern in this pack is synthetic. [Download materials.zip](https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip) · [Download scenes.json.gz](https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz)
 

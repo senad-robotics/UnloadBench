@@ -1,6 +1,6 @@
 # Evaluate your policy on UnloadBench
 
-[简体中文](submissions.zh-CN.md) · [Paper comparison](paper-comparison.md) · [Project overview](../README.md)
+[Paper comparison](paper-comparison.md) · [Project overview](../README.md)
 
 Package your policy as a Linux x86-64 container. On a scheduled evaluation, the project runs a fresh copy for every episode. The policy receives camera, lidar and robot measurements, then returns its next action. The private Isaac Sim evaluator executes the action, checks delivery and damage, and audits the trajectory. To compare with the paper’s main table, request the same task families, main-track robots and 40-item workload cap across the 1,000 test scenes. [Published comparison and metrics](paper-comparison.md)
 

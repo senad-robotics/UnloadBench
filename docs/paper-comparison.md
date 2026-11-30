@@ -1,6 +1,6 @@
 # Compare a policy with the UnloadBench paper
 
-[简体中文](paper-comparison.zh-CN.md) · [Submit a policy](submissions.md) · [Project overview](../README.md)
+[Submit a policy](submissions.md) · [Project overview](../README.md)
 
 Table 2 of *UnloadBench: A Closed-Loop, Ground-Truth-Free Benchmark for Robotic Truck Unloading and Depalletizing* reports the following results on the full test split. The 1,000 frozen scenes comprise 500 truck and container loads and 500 pallets. Within each task, the four difficulty tiers contain 125 scenes each.
 

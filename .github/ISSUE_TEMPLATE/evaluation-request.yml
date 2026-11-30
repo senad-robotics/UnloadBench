@@ -1,48 +1,48 @@
-name: Request a policy evaluation / 提交策略评测申请
+name: Request a policy evaluation
 description: Request a maintainer-run evaluation on the frozen UnloadBench test scenes.
 title: "[Evaluation] "
 body:
   - type: markdown
     attributes:
       value: |
-        [Submission guide](https://github.com/senad-robotics/UnloadBench/blob/main/docs/submissions.md) · [中文指南](https://github.com/senad-robotics/UnloadBench/blob/main/docs/submissions.zh-CN.md)
+        [Submission guide](https://github.com/senad-robotics/UnloadBench/blob/main/docs/submissions.md)
 
         A maintainer reviews each request and confirms scheduling. GitHub issues are public. Keep passwords, registry tokens, private download URLs and unpublished weights out of this form.
   - type: input
     id: method
     attributes:
-      label: Method and version / 方法与版本
+      label: Method and version
       placeholder: e.g. DepthPicker 1.0
     validations:
       required: true
   - type: dropdown
     id: tasks
     attributes:
-      label: Tasks / 任务
+      label: Tasks
       options:
-        - Both tasks, all 1,000 scenes / 两项任务，共 1,000 个场景
-        - Truck unloading, 500 scenes / 卡车卸货
-        - Pallet depalletizing, 500 scenes / 托盘拆垛
+        - Both tasks, all 1,000 scenes
+        - Truck unloading, 500 scenes
+        - Pallet depalletizing, 500 scenes
     validations:
       required: true
   - type: textarea
     id: image
     attributes:
-      label: Policy image / 策略镜像
-      description: Provide an immutable OCI image reference with a sha256 digest, or request private delivery arrangements. / 填写带 sha256 摘要的公开镜像地址，或注明需要私下交付。
+      label: Policy image
+      description: Provide an immutable OCI image reference with a sha256 digest, or request private delivery arrangements.
     validations:
       required: true
   - type: textarea
     id: compute
     attributes:
-      label: Runtime requirements / 运行需求
+      label: Runtime requirements
       description: List CPU, RAM, any GPU or VRAM requirement, input modalities and estimated time per decision. The maintainer will confirm hardware availability.
     validations:
       required: true
   - type: textarea
     id: check
     attributes:
-      label: Local interface check / 本地接口检查
+      label: Local interface check
       description: Report which truck and pallet checks passed, as applicable. Include any limitations relevant to the run.
     validations:
       required: true

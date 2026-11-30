@@ -10,9 +10,3 @@ Commercial use requires separate written permission from the rights holders. Red
 These terms apply only to rights held by the licensors. They preserve applicable statutory exceptions and permissions already granted for previously distributed copies. The material is provided as is, without warranties of accuracy or fitness for a particular purpose.
 
 For a scene marked "CC-BY-NC-SA-4.0", the controlling license is Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International. The redistribution restriction above does not apply to those scenes. Retain attribution, indicate modifications and comply with the license when sharing. Full terms: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode .
-
-简体中文说明
-
-本次下载中的 817 个团队程序生成场景及团队单独提供的烘焙材质包，凡标为 LicenseRef-UnloadBench-Research-Data 的部分，供接收方自行开展非商业研究与评测。允许下载、保存、制作工作副本与本地修改。可以在注明来源后发表评测方法、研究结论及汇总分数。商用、向他人提供原件或修改件、建立镜像或打包分发须事先取得权利人书面许可。其他使用者可以从项目官方入口独立下载。法律规定的例外以及此前已有效授予的许可继续有效。
-
-183 个标为 CC-BY-NC-SA-4.0 的 SCD 衍生场景按其单独许可使用，允许遵守署名、非商业和相同方式共享等条款的再分发。此类场景不受上文团队数据再分发限制。第三方组件另按各自许可使用。

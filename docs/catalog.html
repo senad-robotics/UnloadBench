@@ -3,51 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#161e1c">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Browse all 1,000 released UnloadBench scenes, inspect cargo footprints and find source and license information for each layout.">
   <title>Test scene catalog · UnloadBench</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="catalog.css">
-  <script src="catalog.js" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=9fee70cfe">
+  <script src="catalog.js?v=6cb777c1c" defer></script>
 </head>
 <body>
   <header><div class="wrap nav">
-    <a href="./" id="home" class="brand"><img width="26" height="26" alt="" src="assets/mark.svg">UnloadBench</a>
-    <div class="languages" role="group" aria-label="English / 简体中文">
-      <button type="button" lang="en" data-lang="en">EN</button><button type="button" lang="zh-CN" data-lang="zh-CN">中文</button>
-    </div>
+    <a href="./" class="brand"><img width="26" height="26" alt="" src="assets/mark.svg">UnloadBench</a>
   </div></header>
   <main class="wrap">
-    <div class="intro"><div><h1 data-text="title">Test scene catalog</h1>
-      <p data-text="intro">Explore the cargo layout, carrier and source of each of the 1,000 released scenes.</p></div>
-      <a class="download" href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz"><span data-text="download">Download scene geometry</span> <span aria-hidden="true">↓</span></a>
+    <div class="intro"><div><h1>Test scene catalog</h1>
+      <p>Explore the cargo layout, carrier and source of each of the 1,000 released scenes.</p></div>
+      <a class="download" href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz"><span>Download scene geometry</span> <span aria-hidden="true">↓</span></a>
     </div>
     <div class="filters">
-      <label><span data-text="find">Find a scene</span><input id="query" type="search" placeholder="truck-0001" autocomplete="off"></label>
-      <label><span data-text="task">Task</span><select id="task"><option value="" data-text="allTasks">Both tasks</option><option value="A" data-text="A">Truck unloading</option><option value="B" data-text="B">Pallet depalletizing</option></select></label>
-      <label><span data-text="tier">Tier</span><select id="tier"><option value="" data-text="allTiers">All tiers</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
-      <label><span data-text="origin">Origin</span><select id="origin"><option value="" data-text="allOrigins">All origins</option><option value="procedural" data-text="procedural">Procedural</option><option value="photo_layout" data-text="photo_layout">SCD-derived</option></select></label>
+      <label><span>Find a scene</span><input id="query" type="search" placeholder="truck-0001" autocomplete="off"></label>
+      <label><span>Task</span><select id="task"><option value="">Both tasks</option><option value="A">Truck unloading</option><option value="B">Pallet depalletizing</option></select></label>
+      <label><span>Tier</span><select id="tier"><option value="">All tiers</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+      <label><span>Origin</span><select id="origin"><option value="">All origins</option><option value="procedural">Procedural</option><option value="photo_layout">SCD-derived</option></select></label>
     </div>
-    <p id="notice" role="status" data-text="loading">Loading the scene index…</p>
+    <p id="notice" role="status">Loading the scene index…</p>
     <div id="browser" class="browser" hidden>
       <section id="detail" aria-labelledby="scene-id">
-        <div class="detail-head"><h2 id="scene-id"></h2><button class="share" id="copy" type="button" data-text="copy">Copy scene link</button></div>
-        <div id="copy-fallback" hidden><label><span data-text="link">Scene link</span><input id="link" readonly></label></div>
+        <div class="detail-head"><h2 id="scene-id"></h2><button class="share" id="copy" type="button">Copy scene link</button></div>
+        <div id="copy-fallback" hidden><label><span>Scene link</span><input id="link" readonly></label></div>
         <figure>
-          <div class="plan-head"><strong data-text="view">Top view of cargo footprints</strong><span id="carrier"></span></div>
+          <div class="plan-head"><strong>Top view of cargo footprints</strong><span id="carrier"></span></div>
           <div class="viewport"><div id="plan" role="img"></div></div>
-          <figcaption><span class="ramp" aria-hidden="true"></span><span data-text="legend">Lighter footprints have higher top surfaces within this scene.</span></figcaption>
+          <figcaption><span class="ramp" aria-hidden="true"></span><span>Lighter footprints have higher top surfaces within this scene.</span></figcaption>
         </figure>
-        <dl class="facts"><div><dt data-text="task">Task</dt><dd id="detail-task"></dd></div><div><dt data-text="tier">Tier</dt><dd id="detail-tier"></dd></div>
-          <div><dt data-text="items">Cargo items</dt><dd id="items"></dd></div><div><dt data-text="deck">Carrier footprint</dt><dd id="deck"></dd></div></dl>
-        <div class="credit"><h3 data-text="source">Source and reuse</h3><p id="terms"></p><p id="credit"></p><p id="references"></p><p id="sheet-notice"></p></div>
+        <dl class="facts"><div><dt>Task</dt><dd id="detail-task"></dd></div><div><dt>Tier</dt><dd id="detail-tier"></dd></div>
+          <div><dt>Cargo items</dt><dd id="items"></dd></div><div><dt>Carrier footprint</dt><dd id="deck"></dd></div></dl>
+        <div class="credit"><h3>Source and reuse</h3><p id="terms"></p><p id="credit"></p><p id="references"></p><p id="sheet-notice"></p></div>
       </section>
       <section class="results" aria-labelledby="results-title">
-        <div class="results-head"><h2 data-text="results" id="results-title">Matching scenes</h2><span id="count"></span></div>
+        <div class="results-head"><h2 id="results-title">Matching scenes</h2><span id="count"></span></div>
         <ul id="rows"></ul>
-        <div class="pages"><button type="button" id="previous" data-text="previous">Previous</button><output id="page"></output><button type="button" id="next" data-text="next">Next</button></div>
+        <div class="pages"><button type="button" id="previous">Previous</button><output id="page"></output><button type="button" id="next">Next</button></div>
       </section>
     </div>
-    <noscript>Enable JavaScript to filter scenes and open their previews. 请启用 JavaScript 以筛选场景并查看预览。</noscript>
+    <noscript>Enable JavaScript to filter scenes and open their previews.</noscript>
   </main>
 </body></html>

@@ -1,6 +1,6 @@
 # Robot profiles
 
-English · [简体中文](README.zh-CN.md) · [Project overview](../README.md) · [Baselines](../baselines/README.md)
+[Project overview](../README.md) · [Baselines](../baselines/README.md)
 
 Each profile names the robot's task families, arm URDF, base and tool frames, base type, end effector, place target, and sensor names and mounts. Model files include the arm's kinematics, visual meshes and collision meshes. Cell descriptors describe the benchmark mounting and sensor setup. The included arm URDFs can be loaded in a URDF-compatible viewer.
 

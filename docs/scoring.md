@@ -1,6 +1,6 @@
 # Scoring episode records
 
-[简体中文](scoring.zh-CN.md) · [Project overview](../README.md) · [Test scene guide](scenes.md)
+[Project overview](../README.md) · [Test scene guide](scenes.md)
 
 From the repository root:
 

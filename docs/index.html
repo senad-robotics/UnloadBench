@@ -8,85 +8,78 @@
   <title>UnloadBench · Robotic Truck Unloading and Depalletizing</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?v=8da565318">
+  <script src="site.js?v=dca8bc382" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
-  <div class="language-bar">
-    <nav class="languages" aria-label="Page language" data-zh-aria="页面语言">
-      <a href="?lang=en" lang="en" data-lang="en" aria-current="true">English</a>
-      <span aria-hidden="true">/</span>
-      <a href="?lang=zh-CN" lang="zh-CN" data-lang="zh-CN">中文</a>
-    </nav>
-  </div>
+  <a class="skip" href="#main">Skip to content</a>
   <main id="main">
     <header class="paper-header">
-      <h1><span class="wordmark">UnloadBench</span><span class="punct" data-zh="：">: </span><span data-zh="面向机器人卡车卸货与托盘拆垛的无真值闭环评测基准">A Closed-Loop, Ground-Truth-Free Benchmark for Robotic Truck Unloading and Depalletizing</span></h1>
+      <h1><span class="wordmark">UnloadBench</span><span class="punct">: </span><span>A Closed-Loop, Ground-Truth-Free Benchmark for Robotic Truck Unloading and Depalletizing</span></h1>
       <p class="authors" lang="en"><span>Haohua Que<sup>1†</sup>,</span> <span>Haojia Gao<sup>1†</sup>,</span> <span>Yishan Wang<sup>2†</sup>,</span> <span>Mingkai Liu<sup>3</sup>,</span> <span>Qian Zhang<sup>1</sup>,</span> <span>Aolin You<sup>4</sup>,</span> <span>Rong Zhao<sup>5,6</sup>,</span> <span>Qi Wei<sup>1</sup>,</span> <span>Hua Li<sup>2*</sup>,</span> <span>Fei Qiao<sup>1*</sup></span></p>
-      <p class="affiliations"><span><sup>1</sup> <span data-zh="清华大学">Tsinghua University</span></span> · <span><sup>2</sup> SENAD</span> · <span><sup>3</sup> <span data-zh="北京大学">Peking University</span></span> · <span><sup>4</sup> <span data-zh="北京理工大学">Beijing Institute of Technology</span></span> · <span><sup>5</sup> Northbridge University</span> · <span><sup>6</sup> <span data-zh="清华大学天津电子信息研究院">Institute for Electronics and Information Technology in Tianjin, Tsinghua University</span></span></p>
-      <p class="contribution" data-zh="† 共同第一作者　 ·　 * 通讯作者">† Equal contribution　 ·　 * Corresponding authors</p>
-      <nav class="resource-links" aria-label="Project resources" data-zh-aria="项目资源">
-        <a href="https://github.com/senad-robotics/UnloadBench"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5 M16 7l5 5-5 5 M14 4l-4 16"/></svg><span data-zh="代码">Code</span></a>
-        <a href="catalog.html?lang=en" data-zh-href="catalog.html?lang=zh-CN"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z M3 7v10l9 5 9-5V7 M12 12v10"/></svg><span data-zh="场景目录">Scenes</span></a>
-        <a href="#video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M10 9l5 3-5 3z"/></svg><span data-zh="视频">Video</span></a>
-        <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M7 16v-4 M12 16V7 M17 16v-7"/></svg><span data-zh="论文结果">Results</span></a>
-        <a href="#evaluation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 3-6 9 6 9 M15 3l6 9-6 9 M9 12h6"/></svg><span data-zh="评测">Evaluation</span></a>
-        <a href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6v7l-4 5H4l3-6H4z M14 6h6v7l-4 5h-2l3-6h-3z"/></svg><span data-zh="引用">BibTeX</span></a>
+      <p class="affiliations"><span><sup>1</sup> <span>Tsinghua University</span></span> · <span><sup>2</sup> SENAD</span> · <span><sup>3</sup> <span>Peking University</span></span> · <span><sup>4</sup> <span>Beijing Institute of Technology</span></span> · <span><sup>5</sup> Northbridge University</span> · <span><sup>6</sup> <span>Institute for Electronics and Information Technology in Tianjin, Tsinghua University</span></span></p>
+      <p class="contribution">† Equal contribution · * Corresponding authors</p>
+      <nav class="resource-links" aria-label="Project resources">
+        <a href="https://github.com/senad-robotics/UnloadBench"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5 M16 7l5 5-5 5 M14 4l-4 16"/></svg><span>Code</span></a>
+        <a href="catalog.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z M3 7v10l9 5 9-5V7 M12 12v10"/></svg><span>Scenes</span></a>
+        <a href="#video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M10 9l5 3-5 3z"/></svg><span>Video</span></a>
+        <a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18 M7 16v-4 M12 16V7 M17 16v-7"/></svg><span>Results</span></a>
+        <a href="#evaluation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 3-6 9 6 9 M15 3l6 9-6 9 M9 12h6"/></svg><span>Evaluation</span></a>
+        <a href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6v7l-4 5H4l3-6H4z M14 6h6v7l-4 5h-2l3-6h-3z"/></svg><span>BibTeX</span></a>
       </nav>
     </header>
 
     <section class="abstract" id="paper" aria-labelledby="abstract-title">
-      <h2 id="abstract-title" data-zh="摘要">Abstract</h2>
-      <p data-zh="机器人能抓起一个箱子，是否就能卸完整车货？UnloadBench 在 1,000 个冻结场景中评测机器人卡车卸货与托盘拆垛。机器人根据传感器、机身状态和货单行动，由仿真器独立核验每件货物是否送达，以及周围纸箱是否移位或损坏。我们用真实作业中的照片、货单和抓取记录校准场景。在相同抓取执行器下，双世界模型在卡车和托盘上的 UBS 分别为 38.8 和 74.3，能读取真值的参照系统分别为 68.4 和 89.0。车厢内的遮挡使这两种系统的差距尤为明显。">Can a robot that picks one carton reliably unload an entire truck? UnloadBench evaluates truck unloading and depalletizing in 1,000 frozen scenes. Robots act on sensor streams, proprioception and a shipment manifest. The simulator independently verifies deliveries, disturbance and damage to the remaining load. We calibrate scenes against photographs, manifests and reviewed picks from real deployments. With the same pick executor, our dual world model scores 38.8 on trucks and 74.3 on pallets, compared with 68.4 and 89.0 for a privileged oracle. Occlusion inside the truck leaves a much wider gap than on pallets viewed from above.</p>
+      <h2 id="abstract-title">Abstract</h2>
+      <p>Can a robot that picks one carton reliably unload an entire truck? UnloadBench evaluates truck unloading and depalletizing in 1,000 frozen scenes. Robots act on sensor streams, proprioception and a shipment manifest. The simulator independently verifies deliveries, disturbance and damage to the remaining load. We calibrate scenes against photographs, manifests and reviewed picks from real deployments. With the same pick executor, our dual world model scores 38.8 on trucks and 74.3 on pallets, compared with 68.4 and 89.0 for a privileged oracle. Occlusion inside the truck leaves a much wider gap than on pallets viewed from above.</p>
     </section>
     <figure class="paper-film" id="video">
-      <video width="1440" height="810" controls playsinline muted preload="metadata" poster="assets/benchmark-film-poster.webp" aria-label="UnloadBench supplementary video showing simulated truck unloading and pallet depalletizing" data-zh-aria="UnloadBench 补充视频，演示仿真中的卡车卸货与托盘拆垛"><source src="assets/benchmark-film.mp4" type="video/mp4"></video>
-      <figcaption data-zh="论文补充视频节选 · Isaac Sim 中的卡车卸货与托盘拆垛，回放倍速见画面标注。">From the supplementary video. Truck unloading and pallet depalletizing in Isaac Sim, at the playback speeds indicated.</figcaption>
+      <video width="1440" height="810" controls playsinline muted preload="metadata" poster="assets/benchmark-film-poster.webp" aria-label="UnloadBench supplementary video showing simulated truck unloading and pallet depalletizing"><source src="assets/benchmark-film.mp4" type="video/mp4"></video>
+      <figcaption>From the supplementary video. Truck unloading and pallet depalletizing in Isaac Sim, at the playback speeds indicated.</figcaption>
     </figure>
 
     <section class="section" id="benchmark">
-      <h2 data-zh="基准概览">Benchmark overview</h2>
-      <p data-zh="任务 A 使用配备 FANUC M-710iD/70 的移动机器人，从车厢开口向内逐层卸货。任务 B 使用 FANUC R-2000iC/165F 工作站，从上方拆卸混合托盘。每次抓取都会改变货物的可见性和支撑关系，机器人必须根据更新的观测继续作业。">In the truck task, a mobile FANUC M-710iD/70 works inward from the loading door. In the pallet task, a FANUC R-2000iC/165F cell unloads a mixed pallet from above. Each removal changes what the robot can see and which cartons still have support.</p>
+      <h2>Benchmark overview</h2>
+      <p>In the truck task, a mobile FANUC M-710iD/70 works inward from the loading door. In the pallet task, a FANUC R-2000iC/165F cell unloads a mixed pallet from above. Each removal changes what the robot can see and which cartons still have support.</p>
       <figure class="paper-figure">
-        <a href="assets/benchmark-overview.webp" aria-label="Open the complete benchmark figure at full resolution" data-zh-aria="打开原始分辨率的基准总览图"><img src="assets/benchmark-overview.webp" width="2182" height="1267" loading="lazy" alt="The benchmark workcells, real and simulated loads, permitted observations, and physical validity audits" data-zh-alt="基准工作站、实拍与仿真货垛、机器人观测和物理有效性检查"></a>
-        <figcaption data-zh="论文图 1。上方展示五种作业配置，下方展示真实数据校准、机器人观测和物理审查。点击图片可放大。">Figure 1 from the paper. Five workcell configurations, real-data calibration, robot observations and physical audits. Select the figure to enlarge.</figcaption>
+        <a href="assets/benchmark-overview.webp" aria-label="Open the complete benchmark figure at full resolution"><img src="assets/benchmark-overview.webp" width="2182" height="1267" loading="lazy" alt="The benchmark workcells, real and simulated loads, permitted observations, and physical validity audits"></a>
+        <figcaption>Figure 1 from the paper. Five workcell configurations, real-data calibration, robot observations and physical audits. Select the figure to enlarge.</figcaption>
       </figure>
     </section>
 
     <section class="section" id="scenes">
-      <h2 data-zh="1,000 个测试场景">1,000 test scenes</h2>
-      <p data-zh="测试集包含 500 个卡车与集装箱卸货场景和 500 个托盘拆垛场景。每项任务的四个难度等级各有 125 个场景，共计 158,284 件货物。论文图 1 将一车在运输中发生移位的纸箱与难度相近的仿真场景并列展示。">The test set contains 500 truck and container unloading scenes and 500 pallet depalletizing scenes, with 125 scenes per difficulty tier in each task and 158,284 cargo items in total. Figure 1 pairs a truck load that shifted in transit with a simulated scene of comparable difficulty.</p>
+      <h2>1,000 test scenes</h2>
+      <p>The test set contains 500 truck and container unloading scenes and 500 pallet depalletizing scenes, with 125 scenes per difficulty tier in each task and 158,284 cargo items in total. Figure 1 pairs a truck load that shifted in transit with a simulated scene of comparable difficulty.</p>
       <div class="paired">
-        <figure><img src="assets/real-load.webp" loading="lazy" alt="Tilted and dented cartons in a truck after the load shifted in transit" data-zh-alt="车内纸箱在运输中移位，部分箱体倾斜、变形"><figcaption data-zh="SENAD 现场照片，运单标识已模糊处理。">Site photograph courtesy of SENAD. Shipping labels have been blurred.</figcaption></figure>
-        <figure><img src="assets/matched-layout.webp" loading="lazy" alt="Uneven rows of cartons inside a simulated truck, with gaps between the stacks" data-zh-alt="仿真车厢内，纸箱堆叠参差，货垛间留有空隙"><figcaption data-zh="难度相近的测试场景，由 UnloadBench 作者渲染。">Test scene of comparable difficulty, rendered by the UnloadBench authors.</figcaption></figure>
+        <figure><img src="assets/real-load.webp" loading="lazy" alt="Tilted and dented cartons in a truck after the load shifted in transit"><figcaption>Site photograph courtesy of SENAD. Shipping labels have been blurred.</figcaption></figure>
+        <figure><img src="assets/matched-layout.webp" loading="lazy" alt="Uneven rows of cartons inside a simulated truck, with gaps between the stacks"><figcaption>Test scene of comparable difficulty, rendered by the UnloadBench authors.</figcaption></figure>
       </div>
-      <p class="inline-links"><a href="catalog.html?lang=en" data-zh-href="catalog.html?lang=zh-CN" data-zh="浏览场景目录">Explore the scene catalog</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz" data-zh="下载场景几何">Download scene geometry</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip" data-zh="下载渲染材质">Download materials</a></p>
+      <p class="inline-links"><a href="catalog.html">Explore the scene catalog</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz">Download scene geometry</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip">Download materials</a></p>
     </section>
 
     <section class="section" id="results">
-      <h2 data-zh="论文结果">Results</h2>
-      <p data-zh="下表为论文表 2 在完整测试集上的结果。UBS 根据实际送达、扰动和损坏的件数计分。eCPH 是计入损坏清理和剩余作业耗时后的每小时有效处理件数。每项任务内的四档难度等权。">The main comparison in Table 2 covers the full test split. The UnloadBench Score (UBS) rewards verified deliveries and penalizes disturbance and damage. Effective cases per hour (eCPH) includes the time cost of damage and unfinished work. Each tier carries equal weight within its task.</p>
-      <div class="table-wrap"><table><caption data-zh="完整测试集 · 500 个卡车场景和 500 个托盘场景">Full test split · 500 truck scenes and 500 pallet scenes</caption>
-        <thead><tr><th rowspan="2" scope="col" data-zh="方法">Method</th><th colspan="2" scope="colgroup" data-zh="卡车卸货">Truck unloading</th><th colspan="2" scope="colgroup" data-zh="托盘拆垛">Depalletizing</th></tr><tr><th>UBS</th><th>eCPH</th><th>UBS</th><th>eCPH</th></tr></thead>
-        <tbody><tr><th scope="row" data-zh="参考系统">Reference stack</th><td>3.4</td><td>20</td><td>49.6</td><td>105</td></tr>
-          <tr class="ours"><th scope="row" data-zh="双世界模型（本文）">Dual world model (ours)</th><td>38.8</td><td>53</td><td>74.3</td><td>140</td></tr>
-          <tr><th scope="row" data-zh="真值参照系统*">Privileged oracle*</th><td>68.4</td><td>83</td><td>89.0</td><td>199</td></tr></tbody></table></div>
-      <p class="note" data-zh="* 该系统可以读取场景真值，作为非排名参照。">* The oracle receives ground truth and serves as an unranked reference.</p>
-      <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/paper-comparison.md" data-zh-href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/paper-comparison.zh-CN.md" data-zh="完整对比协议">Full comparison protocol</a><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/scoring.md" data-zh-href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/scoring.zh-CN.md" data-zh="指标定义">Score definitions</a></p>
+      <h2>Results</h2>
+      <p>The main comparison in Table 2 covers the full test split. The UnloadBench Score (UBS) rewards verified deliveries and penalizes disturbance and damage. Effective cases per hour (eCPH) includes the time cost of damage and unfinished work. Each tier carries equal weight within its task.</p>
+      <div class="table-wrap"><table><caption>Full test split · 500 truck scenes and 500 pallet scenes</caption>
+        <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">Truck unloading</th><th colspan="2" scope="colgroup">Depalletizing</th></tr><tr><th>UBS</th><th>eCPH</th><th>UBS</th><th>eCPH</th></tr></thead>
+        <tbody><tr><th scope="row">Reference stack</th><td>3.4</td><td>20</td><td>49.6</td><td>105</td></tr>
+          <tr class="ours"><th scope="row">Dual world model (ours)</th><td>38.8</td><td>53</td><td>74.3</td><td>140</td></tr>
+          <tr><th scope="row">Privileged oracle*</th><td>68.4</td><td>83</td><td>89.0</td><td>199</td></tr></tbody></table></div>
+      <p class="note">* The oracle receives ground truth and serves as an unranked reference.</p>
+      <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/paper-comparison.md">Full comparison protocol</a><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/scoring.md">Score definitions</a></p>
     </section>
 
     <section class="section" id="evaluation">
-      <h2 data-zh="评测你的策略">Evaluate your policy</h2>
-      <p id="toolkit" data-zh="在仓库根目录运行以下两条命令，即可用卡车和托盘示例验证策略接口。要与论文对比，请将策略封装为 Linux 容器并提交评测申请。维护者审核镜像与硬件需求，再安排在私有 Isaac Sim 环境中的运行。">From the repository root, run the commands below to test the policy interface on truck and pallet fixtures. To compare against the paper, package the policy in a Linux container and request a run. Maintainers review the image and hardware requirements before scheduling it on the private Isaac Sim evaluator.</p>
+      <h2>Evaluate your policy</h2>
+      <p id="toolkit">From the repository root, run the commands below to test the policy interface on truck and pallet fixtures. To compare against the paper, package the policy in a Linux container and request a run. Maintainers review the image and hardware requirements before scheduling it on the private Isaac Sim evaluator.</p>
       <pre><code>python -m pip install ".[policy]"
 python -m unloadbench_policy check -- python -m examples.policy.agent</code></pre>
-      <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/submissions.md" data-zh-href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/submissions.zh-CN.md" data-zh="提交指南">Submission guide</a><a href="https://github.com/senad-robotics/UnloadBench/issues/new?template=evaluation-request.yml" data-zh="申请评测">Request an evaluation</a><a href="assets/replay.html" data-zh="本地开发回放">Development replay</a></p>
+      <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/submissions.md">Submission guide</a><a href="https://github.com/senad-robotics/UnloadBench/issues/new?template=evaluation-request.yml">Request an evaluation</a><a href="assets/replay.html">Development replay</a></p>
     </section>
 
     <section class="section citation" id="citation">
-      <h2 data-zh="引用">BibTeX</h2>
-      <div class="citation-box"><button id="copy-citation" type="button" hidden data-zh="复制">Copy</button>
+      <h2>BibTeX</h2>
+      <div class="citation-box"><button id="copy-citation" type="button" hidden>Copy</button>
       <pre><code id="bibtex">@misc{que2026unloadbench,
   title  = {UnloadBench: A Closed-Loop, Ground-Truth-Free Benchmark
             for Robotic Truck Unloading and Depalletizing},
@@ -98,6 +91,6 @@ python -m unloadbench_policy check -- python -m examples.policy.agent</code></pr
 }</code></pre></div><span id="copy-status" role="status"></span>
     </section>
   </main>
-  <footer><a href="https://github.com/senad-robotics/UnloadBench" lang="en">UnloadBench</a><span aria-hidden="true"> · </span><a href="https://github.com/senad-robotics/UnloadBench/blob/main/LICENSE" data-zh="许可">Licenses</a><span aria-hidden="true"> · </span><span data-zh="页面布局参考 ">Page layout inspired by </span><a href="https://robotwin-platform.github.io/">RoboTwin</a></footer>
+  <footer><a href="https://github.com/senad-robotics/UnloadBench" lang="en">UnloadBench</a><span aria-hidden="true"> · </span><a href="https://github.com/senad-robotics/UnloadBench/blob/main/LICENSE">Licenses</a><span aria-hidden="true"> · </span>Page layout inspired by <a href="https://robotwin-platform.github.io/">RoboTwin</a></footer>
 </body>
 </html>

@@ -1,7 +1,5 @@
 # Using the test scenes
 
-[简体中文](scenes.zh-CN.md)
-
 The test collection contains 500 truck-unloading scenes and 500 pallet-depalletizing scenes. Each task has 125 scenes at each of four difficulty tiers. In all, the 1,000 scenes contain 158,284 cargo items. The compressed JSON contains frozen geometries, poses, masses, friction, materials, lighting and clutter. Image and depth files can be rendered on demand.
 
 [Download all 1,000 scenes](https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz) · [Optional RGB materials](materials.md)
