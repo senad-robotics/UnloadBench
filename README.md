@@ -2,7 +2,7 @@
 
 **How much cargo can a robot unload, and what happens to the stack it leaves behind?** UnloadBench evaluates truck unloading and pallet depalletizing in closed-loop simulation. The robot acts on its own sensors. The benchmark verifies deliveries, tracks cargo movement and damage, and audits the robot's motion.
 
-[Project website](https://senad-robotics.github.io/UnloadBench/) · [Test scene guide](docs/scenes.md) · [Scoring guide](docs/scoring.md) · [Baselines](baselines/README.md) · [Robot profiles](robots/README.md)
+[Project website](https://senad-robotics.github.io/UnloadBench/) · [Project film (2:31)](https://senad-robotics.github.io/UnloadBench/#video) · [Test scene guide](docs/scenes.md) · [Scoring guide](docs/scoring.md) · [Baselines](baselines/README.md) · [Robot profiles](robots/README.md)
 
 ![Isaac Sim reference render of a suction-equipped robot facing a wall of cartons at the open door of a truck.](docs/assets/dock.webp)
 
