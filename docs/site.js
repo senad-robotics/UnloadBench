@@ -51,7 +51,8 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
-// ---- robots: the benchmark's machines as 3-D models, each doing one recorded pick; loaded when the row comes near, turned by dragging
+// ---- robots: the benchmark's machines as 3-D models, each doing one recorded pick; loaded when the row comes near, turned by dragging.
+// The pick plays once and its last frame is held (the carton lies on the conveyor); then the clip starts again.
 const robotViews = [...document.querySelectorAll(".robot-view[data-robot]")];
 if (robotViews.length) {
   const canDraw = (() => { try { const c = document.createElement("canvas"); return Boolean(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
@@ -60,12 +61,31 @@ if (robotViews.length) {
   const mount = () => import("./assets/vendor/model-viewer.min.js").then(() => {
     for (const box of robotViews) {
       const viewer = document.createElement("model-viewer"), poster = box.querySelector(".poster");
-      for (const [k, v] of Object.entries({"camera-controls":"", "disable-zoom":"", "disable-pan":"", "autoplay":"", "auto-rotate":"", "auto-rotate-delay":"1200", "rotation-per-second":"8deg", "interaction-prompt":"none",
+      for (const [k, v] of Object.entries({"camera-controls":"", "disable-zoom":"", "disable-pan":"", "auto-rotate":"", "auto-rotate-delay":"1200", "rotation-per-second":"8deg", "interaction-prompt":"none",
         "shadow-intensity":"1", "shadow-softness":"1", exposure:"1.05", "tone-mapping":"neutral", "environment-image":"neutral", "camera-orbit":"40deg 70deg auto", "min-camera-orbit":"auto 25deg auto",
         "max-camera-orbit":"auto 86deg auto", "field-of-view":"24deg", "touch-action":"pan-y", loading:"eager", "aria-label":"3-D model: " + poster.querySelector("img").alt})) viewer.setAttribute(k, v);
       if (box.dataset.orbit) viewer.setAttribute("camera-orbit", box.dataset.orbit);
       viewer.style.opacity = "0";
-      viewer.addEventListener("load", () => { viewer.style.opacity = "1"; poster.hidden = true; });
+      let waiting = false;
+      const start = () => { viewer.currentTime = 0; viewer.play({repetitions: 1}); };
+      const again = () => {
+        if (waiting) return;
+        waiting = true;
+        setTimeout(() => {
+          viewer.style.transition = "opacity .16s";
+          viewer.style.opacity = "0";
+          setTimeout(() => { start(); viewer.style.opacity = "1"; waiting = false; }, 170);
+        }, 2400);
+      };
+      viewer.addEventListener("finished", again);
+      viewer.addEventListener("load", () => {
+        viewer.style.opacity = "1"; poster.hidden = true;
+        const clips = viewer.availableAnimations || [];
+        if (!clips.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        viewer.animationName = clips[0];
+        (viewer.updateComplete || Promise.resolve()).then(start);                            // (after the clip is chosen: choosing it starts a looping play of its own)
+        setInterval(() => { if (!waiting && viewer.duration > 0 && viewer.currentTime >= viewer.duration - 0.05) again(); }, 500);   // (should the end go unreported)
+      });
       viewer.addEventListener("error", () => { viewer.remove(); poster.hidden = false; });
       box.append(viewer);
       viewer.src = "assets/robots/" + box.dataset.robot + ".glb";
