@@ -47,7 +47,8 @@ a:hover { text-decoration-thickness: .12em; }
 /* title block */
 .paper-header { width: var(--page); margin: auto; padding: clamp(2.6rem, 6vw, 4.6rem) 0 0; text-align: center; }
 h1 { color: var(--ink); }
-.wordmark { display: block; font: 760 clamp(2.9rem, 6.2vw, 4.9rem)/1 var(--sans); letter-spacing: -.035em; }
+.wordmark { display: block; width: fit-content; margin-inline: auto; padding-bottom: .06em; font: 760 clamp(2.9rem, 6.2vw, 4.9rem)/1 var(--sans); letter-spacing: -.035em; }
+.home-link, .wordmark { color: #4444a6; background: linear-gradient(110deg,#2159a4 2%,#404ca9 46%,#783c9f 95%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .paper-title { display: block; max-width: 30em; margin: .85rem auto 0; font: 430 clamp(1.3rem, 2.25vw, 1.85rem)/1.25 var(--sans); letter-spacing: -.012em; color: #3a3f4c; text-wrap: balance; }
 .authors { max-width: 58rem; margin: 1.75rem auto 0; font: 520 clamp(1rem, 1.35vw, 1.13rem)/1.6 var(--sans); color: var(--ink); text-wrap: balance; }
 .authors > span, .affiliations > span { display: inline-block; max-width: 100%; }
