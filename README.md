@@ -8,6 +8,12 @@
 
 *Task A from the dock, rendered in NVIDIA Isaac Sim. The [mast camera](docs/assets/mast.webp) shows the same load from the robot's viewpoint.*
 
+## Updates
+
+- **2026-12-03** Pull requests are open. We maintain UnloadBench for the long term and keep updating the benchmark, its tools and its documentation. [How to contribute](CONTRIBUTING.md)
+- **2026-12-01** The paper is on arXiv: [2612.02100](https://arxiv.org/abs/2612.02100).
+- **2026-11-29** First public release.
+
 ## What you can run
 
 | Component | Input | Output |
@@ -124,6 +130,10 @@ python -m robots.inspect_model ub_mobile_m710
 For task A the example returns `point_m = [1.4, -0.3, 0.64]` with outward normal `[-1, 0, 0]`. Replace `--example` with `--points your_cloud.csv` for measured points in metres. The model inspector checks six actuated joints and 14 referenced mesh files for the M-710iD/70.
 
 For a learned baseline, the ACT adapter uses LeRobot 0.4.4 to apply your checkpoint's preprocessor, policy and postprocessor to one observation. Supply matching weights and an NPZ with the feature keys from your checkpoint. [Installation, command and observation example](baselines/README.md#running-an-act-checkpoint)
+
+## Contributing
+
+We maintain UnloadBench for the long term and keep updating the benchmark, its tools and its documentation. Pull requests are welcome. [How to contribute](CONTRIBUTING.md)
 
 ## Release scope and attribution
 
