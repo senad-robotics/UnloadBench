@@ -24,7 +24,7 @@
   <title>UnloadBench · Robotic Truck Unloading and Depalletizing</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=0467e3648">
+  <link rel="stylesheet" href="site.css?v=8767871b3">
   <script src="site.js?v=cda60cc4a" defer></script>
 </head>
 <body>
@@ -69,22 +69,28 @@
     </figure>
 
     <section class="abstract spread" id="paper" aria-labelledby="abstract-title">
-      <h2 id="abstract-title">Abstract</h2>
-      <p>Can a robot that picks one carton reliably unload an entire truck? UnloadBench evaluates truck unloading and depalletizing in 1,000 frozen scenes. Robots act on sensor streams, proprioception and a shipment manifest. The simulator independently verifies deliveries, disturbance and damage to the remaining load. We calibrate scenes against photographs, manifests and reviewed picks from real deployments. With the same pick executor, our dual world model scores 38.8 on trucks and 74.3 on pallets, compared with 68.4 and 89.0 for a privileged oracle. Occlusion inside the truck leaves a much wider gap than on pallets viewed from above.</p>
+      <div class="rail"><h2 id="abstract-title">Abstract</h2></div>
+      <div class="body"><p>Can a robot that picks one carton reliably unload an entire truck? UnloadBench evaluates truck unloading and depalletizing in 1,000 frozen scenes. Robots act on sensor streams, proprioception and a shipment manifest. The simulator independently verifies deliveries, disturbance and damage to the remaining load. We calibrate scenes against photographs, manifests and reviewed picks from real deployments. With the same pick executor, our dual world model scores 38.8 on trucks and 74.3 on pallets, compared with 68.4 and 89.0 for a privileged oracle. Occlusion inside the truck leaves a much wider gap than on pallets viewed from above.</p></div>
     </section>
 
 
     <section class="section" id="benchmark">
-      <div class="section-heading"><h2>Benchmark overview</h2><a class="text-link" href="assets/benchmark-overview.webp">View full figure</a></div>
+      <div class="rail"><h2>Benchmark overview</h2></div>
+      <div class="body">
       <p class="section-intro">Each removal changes what the robot can see and which cartons still have support. The two tasks approach the load from different directions.</p>
+      </div>
+      <figure class="wide"><a href="assets/benchmark-overview.webp"><img src="assets/benchmark-overview.webp" width="2182" height="1267" loading="lazy" alt="Overview of UnloadBench: five robots across truck and pallet workcells, calibration against real loads, the closed loop on the robot's own sensors, and physical validity checks"></a><figcaption>Overview of the benchmark. Select the figure to open it at full size.</figcaption></figure>
+      <div class="body">
       <div class="workcells">
         <figure><img src="assets/truck-unloading.webp" loading="lazy" alt="A mobile blue FANUC robot reaches into a truck through the loading door"><figcaption><h3>Truck unloading</h3><p>A mobile FANUC M-710iD/70 works inward from the loading door.</p></figcaption></figure>
         <figure><img src="assets/pallet-workcell.webp" loading="lazy" alt="A blue FANUC palletizing cell unloads cartons from a mixed pallet on the floor"><figcaption><h3>Depalletizing</h3><p>A FANUC R-2000iC/165F cell picks from a mixed pallet viewed from above.</p></figcaption></figure>
       </div>
+      </div>
     </section>
 
     <section class="section" id="scenes">
-      <div class="section-heading"><h2>1,000 test scenes</h2><a class="text-link" href="catalog.html">Explore the catalog</a></div>
+      <div class="rail"><h2>1,000 test scenes</h2><a class="text-link" href="catalog.html">Explore the catalog</a></div>
+      <div class="body">
       <dl class="scene-stats">
         <div><dt>Truck scenes</dt><dd>500</dd></div>
         <div><dt>Pallet scenes</dt><dd>500</dd></div>
@@ -96,10 +102,12 @@
         <figure><img src="assets/matched-layout.webp" loading="lazy" alt="Uneven rows of cartons inside a simulated truck, with gaps between the stacks"><figcaption>Test scene of comparable difficulty, rendered by the UnloadBench authors.</figcaption></figure>
       </div>
       <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz">Download scene geometry</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip">Download materials</a></p>
+      </div>
     </section>
 
     <section class="section" id="results">
-      <h2>Results</h2>
+      <div class="rail"><h2>Results</h2></div>
+      <div class="body">
       <p>The main comparison in Table 2 covers the full test split. The UnloadBench Score (UBS) rewards verified deliveries and penalizes disturbance and damage. Effective cases per hour (eCPH) includes the time cost of damage and unfinished work. Each tier carries equal weight within its task.</p>
       <div class="table-wrap"><table><caption>Full test split · 500 truck scenes and 500 pallet scenes</caption>
         <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">Truck unloading</th><th colspan="2" scope="colgroup">Depalletizing</th></tr><tr><th>UBS</th><th>eCPH</th><th>UBS</th><th>eCPH</th></tr></thead>
@@ -108,18 +116,22 @@
           <tr><th scope="row">Privileged oracle*</th><td>68.4</td><td>83</td><td>89.0</td><td>199</td></tr></tbody></table></div>
       <p class="note">* The oracle receives ground truth and serves as an unranked reference.</p>
       <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/paper-comparison.md">Full comparison protocol</a><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/scoring.md">Score definitions</a></p>
+      </div>
     </section>
 
     <section class="section" id="evaluation">
-      <h2>Evaluate your policy</h2>
+      <div class="rail"><h2>Evaluate your policy</h2></div>
+      <div class="body">
       <p id="toolkit">From the repository root, run the commands below to test the policy interface on truck and pallet fixtures. To compare against the paper, package the policy in a Linux container and request a run. Maintainers review the image and hardware requirements before scheduling it on the private Isaac Sim evaluator.</p>
       <pre><code>python -m pip install ".[policy]"
 python -m unloadbench_policy check -- python -m examples.policy.agent</code></pre>
       <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/submissions.md">Submission guide</a><a href="https://github.com/senad-robotics/UnloadBench/issues/new?template=evaluation-request.yml">Request an evaluation</a><a href="assets/replay.html">Development replay</a></p>
+      </div>
     </section>
 
     <section class="section citation" id="citation">
-      <h2>BibTeX</h2>
+      <div class="rail"><h2>BibTeX</h2></div>
+      <div class="body">
       <div class="citation-box"><button id="copy-citation" type="button" hidden>Copy</button>
       <pre><code id="bibtex">@misc{que2026unloadbench,
   title  = {UnloadBench: A Closed-Loop, Ground-Truth-Free Benchmark
@@ -130,6 +142,7 @@ python -m unloadbench_policy check -- python -m examples.policy.agent</code></pr
   year   = {2026},
   url    = {https://senad-robotics.github.io/UnloadBench/}
 }</code></pre></div><span id="copy-status" role="status"></span>
+      </div>
     </section>
   </main>
   <footer><a href="https://github.com/senad-robotics/UnloadBench" lang="en">UnloadBench</a><span aria-hidden="true"> · </span><a href="https://github.com/senad-robotics/UnloadBench/blob/main/LICENSE">Licenses</a><span aria-hidden="true"> · </span>Page layout inspired by <a href="https://robotwin-platform.github.io/">RoboTwin</a></footer>
