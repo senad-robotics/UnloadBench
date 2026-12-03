@@ -8,12 +8,23 @@ function showAffiliations() {
 showAffiliations();
 compactHeader.addEventListener("change", showAffiliations);
 
-const film = document.querySelector(".paper-film video");
+const film = document.querySelector(".paper-film > video");
 const cover = document.querySelector(".film-cover");
 film.hidden = true;
 cover.hidden = false;
 
+// The top picture plays a short silent loop of the film where motion is welcome and data is not being saved.
+const loop = cover.querySelector(".film-loop");
+if (loop && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)) {
+  loop.addEventListener("playing", () => loop.classList.add("on"), {once: true});
+  loop.src = loop.dataset.src;
+  const run = () => { if (!cover.hidden) loop.play().catch(() => {}); };
+  if ("IntersectionObserver" in window) new IntersectionObserver(entries => { if (entries[entries.length - 1].isIntersecting) run(); else loop.pause(); }, {threshold: .1}).observe(cover);
+  else run();
+}
+
 cover.addEventListener("click", () => {
+  if (loop) loop.pause();
   cover.hidden = true;
   film.hidden = false;
   film.focus({ preventScroll: true });
@@ -40,7 +51,7 @@ copyButton.addEventListener("click", async () => {
   }
 });
 
-// ---- robots: the benchmark's machines as 3-D models, loaded when the row comes near and turned by dragging
+// ---- robots: the benchmark's machines as 3-D models, each doing one recorded pick; loaded when the row comes near, turned by dragging
 const robotViews = [...document.querySelectorAll(".robot-view[data-robot]")];
 if (robotViews.length) {
   const canDraw = (() => { try { const c = document.createElement("canvas"); return Boolean(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
@@ -49,9 +60,10 @@ if (robotViews.length) {
   const mount = () => import("./assets/vendor/model-viewer.min.js").then(() => {
     for (const box of robotViews) {
       const viewer = document.createElement("model-viewer"), poster = box.querySelector(".poster");
-      for (const [k, v] of Object.entries({"camera-controls":"", "disable-zoom":"", "disable-pan":"", "auto-rotate":"", "auto-rotate-delay":"1200", "rotation-per-second":"14deg", "interaction-prompt":"none",
-        "shadow-intensity":"1", "shadow-softness":"1", exposure:"1.05", "tone-mapping":"neutral", "environment-image":"neutral", "camera-orbit":"35deg 76deg 85%", "min-camera-orbit":"auto 25deg 85%",
-        "max-camera-orbit":"auto 90deg 85%", "field-of-view":"24deg", "touch-action":"pan-y", loading:"eager", "aria-label":"3-D model: " + poster.querySelector("img").alt})) viewer.setAttribute(k, v);
+      for (const [k, v] of Object.entries({"camera-controls":"", "disable-zoom":"", "disable-pan":"", "autoplay":"", "auto-rotate":"", "auto-rotate-delay":"1200", "rotation-per-second":"8deg", "interaction-prompt":"none",
+        "shadow-intensity":"1", "shadow-softness":"1", exposure:"1.05", "tone-mapping":"neutral", "environment-image":"neutral", "camera-orbit":"40deg 70deg auto", "min-camera-orbit":"auto 25deg auto",
+        "max-camera-orbit":"auto 86deg auto", "field-of-view":"24deg", "touch-action":"pan-y", loading:"eager", "aria-label":"3-D model: " + poster.querySelector("img").alt})) viewer.setAttribute(k, v);
+      if (box.dataset.orbit) viewer.setAttribute("camera-orbit", box.dataset.orbit);
       viewer.style.opacity = "0";
       viewer.addEventListener("load", () => { viewer.style.opacity = "1"; poster.hidden = true; });
       viewer.addEventListener("error", () => { viewer.remove(); poster.hidden = false; });
@@ -141,9 +153,9 @@ if (tablesBox && chartBox && document.createElementNS) {
   tablesBox.querySelectorAll("table").forEach(table => {
     const data = {};
     for (const row of table.tBodies[0].rows) data[row.dataset.sys] = Array.from(row.cells).slice(1, 6).map(cell => parseFloat(cell.textContent));
-    const [title, ...rest] = table.caption.textContent.split(", ");
+    const [title, ...rest] = table.caption.textContent.split(" · ");
     const panel = document.createElement("div"), heading = document.createElement("h3"), small = document.createElement("small"), tip = document.createElement("div");
-    panel.className = "chart-panel"; heading.textContent = title; small.textContent = "UBS, " + rest.join(", "); heading.append(small);
+    panel.className = "chart-panel"; heading.textContent = title; small.textContent = "UBS · " + rest.join(" · "); heading.append(small);
     tip.className = "chart-tip"; tip.hidden = true;
     const svg = draw("svg", {viewBox: "0 0 " + W + " " + H, role: "group", "aria-label": title + ": UBS per tier and over all tiers. The numbers follow below the chart."});
     const grid = draw("g", {class: "grid"});
@@ -182,7 +194,7 @@ if (tablesBox && chartBox && document.createElementNS) {
     if (calm) svg.classList.add("in"); else near(svg, () => requestAnimationFrame(() => svg.classList.add("in")), "-80px 0px");
   });
   const numbers = document.createElement("details"), summary = document.createElement("summary");
-  numbers.className = "numbers"; summary.textContent = "Numbers, with eCPH";
+  numbers.className = "numbers"; summary.textContent = "Numbers (with eCPH)";
   tablesBox.before(numbers); numbers.append(summary, tablesBox);
   chartBox.hidden = false;
 }

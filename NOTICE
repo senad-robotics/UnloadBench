@@ -73,6 +73,9 @@ sensor views, the stages of one pick, the robots with their collision bodies,
 and three systems on the same test truck and pallet. The UnloadBench authors
 produced them. wall-trucks.webp and wall-pallets.webp draw all test scenes
 from the preview geometry in docs/assets/catalog-geometry/ and follow its terms.
+The six site photographs real-*.webp reproduce Figure 3 of the paper. SENAD
+provided them. hero-loop.mp4 in docs/assets/ is a silent ten-second excerpt of
+the project film.
 
 model-viewer
 docs/assets/vendor/model-viewer.min.js is model-viewer 4.0.0, Copyright
