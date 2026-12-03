@@ -13,8 +13,10 @@ const carrierNames = {
   pallet_gma: "GMA pallet"
 };
 const get = id => document.getElementById(id);
-const filters = ["query","task","tier","origin"].map(get);
-const pageSize = 10;
+const chosen = {task:"", tier:"", origin:""};
+const pageSize = 12;
+const view = {yaw:-30, elev:33.367, fit:true, width:800, height:560, pad:34, stroke:.6, edge:"#6f5c4e", deck:"#e6e6e0", deckEdge:"#b9b9b0"};
+const thumbView = {fit:true, width:320, height:240, pad:14, stroke:.35, edge:"#7a6656", deck:"#e6e6e0", deckEdge:"#c4c4bb"};
 let index, found=[], current, page=0, copyTimer;
 
 function requestedId() {
@@ -36,10 +38,19 @@ function listScenes() {
   get("count").textContent=found.length.toLocaleString("en-US");
   rows.replaceChildren();
   for (const scene of found.slice(page*pageSize,(page+1)*pageSize)) {
-    const li=document.createElement("li"), a=sourceLink("",sceneUrl(scene.id)), name=document.createElement("strong"), tier=document.createElement("small");
-    a.className="row"; name.textContent=scene.id; tier.textContent="Tier "+scene.tier;
+    const li=document.createElement("li"), a=sourceLink("",sceneUrl(scene.id)), thumb=document.createElement("canvas"), meta=document.createElement("span");
+    const name=document.createElement("strong"), info=document.createElement("small");
+    a.className="card"; thumb.className="thumb"; meta.className="meta";
+    thumb.width=320; thumb.height=240; thumb.setAttribute("aria-hidden","true");
+    name.textContent=scene.id; info.textContent="tier "+scene.tier;
+    a.setAttribute("aria-label",scene.id+", tier "+scene.tier+", "+scene.items+" cargo items");
     if (scene.id===current?.id) a.setAttribute("aria-current","true");
-    a.append(name,tier);li.append(a);rows.append(li);
+    meta.append(name,info);a.append(thumb,meta);li.append(a);rows.append(li);
+    sceneBodies(scene).then(bodies=>{
+      if (!thumb.isConnected) return;
+      catalogDrawing.paint(thumb,scene,bodies,"iso",Object.assign({},thumbView,scene.task==="A" ? {yaw:-30,elev:30} : {yaw:-38,elev:28}));
+      thumb.classList.add("drawn");
+    }).catch(()=>{ thumb.classList.add("missing"); });
     a.addEventListener("click",event=>{
       if (event.button!==0 || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
       event.preventDefault();
@@ -58,11 +69,10 @@ let activeShapes;
 function drawPreview() {
   if (!activeShapes || !current) return;
   const plan = get("plan");
-  catalogDrawing.draw(plan,current,activeShapes,previewMode);
+  catalogDrawing.draw(plan,current,activeShapes,previewMode,view);
   plan.classList.remove("raster");
   plan.style.removeProperty("background-image");
   plan.setAttribute("aria-label",current.id+" · "+(previewMode==="iso"?"Isometric view":"Top view")+" of "+current.items+" cargo items.");
-  get("legend").textContent = "Cargo height, low to high";
   get("render-status").textContent = "";
   syncViewButtons(previewMode);
 }
@@ -81,31 +91,44 @@ for (const mode of ["iso","top"]) {
     drawPreview();
   });
 }
+get("reset").addEventListener("click",()=>{
+  Object.assign(view,catalogDrawing.defaultView);
+  previewMode = "iso";
+  drawPreview();
+});
+catalogDrawing.orbit(get("plan"),view,()=>{ if (activeShapes && previewMode==="iso") drawPreview(); });
 
-async function loadGeometry(scene, sheet) {
+function geometryFile(scene) {
   const [family,number] = scene.id.split("-");
   const batch = String(Math.floor((Number(number)-1)/25)).padStart(2,"0");
-  const file = "assets/catalog-geometry/"+family+"-"+batch+"-"+sheet.origin+".json";
+  return "assets/catalog-geometry/"+family+"-"+batch+"-"+index.sheets[scene.sheet].origin+".json";
+}
+// The bodies of a scene, from its batch file (the last twelve batches are kept).
+function sceneBodies(scene) {
+  const file = geometryFile(scene);
+  if (!batchCache.has(file)) {
+    if (batchCache.size>=12) batchCache.delete(batchCache.keys().next().value);
+    batchCache.set(file,fetch(file).then(data=>{
+      if (!data.ok) throw Error("Geometry unavailable");
+      return data.json();
+    }));
+  }
+  return batchCache.get(file).then(data=>{
+    const shapes = data.scenes[scene.id].shapes;
+    if (shapes.length!==scene.items) throw Error("Incomplete geometry");
+    return shapes.map(catalogDrawing.body);
+  },error=>{ batchCache.delete(file); throw error; });
+}
+async function loadGeometry(scene, sheet) {
   activeShapes = undefined;
   syncViewButtons("top");
   get("render-status").textContent = "Loading geometry…";
   try {
-    if (!batchCache.has(file)) {
-      if (batchCache.size>=6) batchCache.delete(batchCache.keys().next().value);
-      const response = fetch(file).then(data=>{
-        if (!data.ok) throw Error("Geometry unavailable");
-        return data.json();
-      });
-      batchCache.set(file,response);
-    }
-    const data = await batchCache.get(file);
+    const bodies = await sceneBodies(scene);
     if (current!==scene) return;
-    const shapes = data.scenes[scene.id].shapes;
-    if (shapes.length!==scene.items) throw Error("Incomplete geometry");
-    activeShapes = shapes.map(catalogDrawing.body);
+    activeShapes = bodies;
     drawPreview();
   } catch {
-    batchCache.delete(file);
     if (current!==scene) return;
     activeShapes = undefined;
     syncViewButtons("top");
@@ -125,7 +148,6 @@ function displayScene(scene) {
   const view=get("plan");
   view.replaceChildren();
   view.classList.add("raster");
-  get("legend").textContent="Cargo height, low to high";
   view.style.backgroundImage='url("assets/'+sheet.file+'")';
   view.style.backgroundSize=(sheet.columns*100)+"% "+(sheet.rows*100)+"%";
   view.style.backgroundPosition=(100*col/(sheet.columns-1))+"% "+(100*row/(sheet.rows-1))+"%";
@@ -160,9 +182,14 @@ function choose(scene,historyMethod) {
 }
 function matches(s) {
   return (!get("query").value || s.id.includes(get("query").value.trim().toLowerCase())) &&
-    (!get("task").value || s.task===get("task").value) &&
-    (!get("tier").value || String(s.tier)===get("tier").value) &&
-    (!get("origin").value || index.sheets[s.sheet].origin===get("origin").value);
+    (!chosen.task || s.task===chosen.task) &&
+    (!chosen.tier || String(s.tier)===chosen.tier) &&
+    (!chosen.origin || index.sheets[s.sheet].origin===chosen.origin);
+}
+function syncFilters() {
+  for (const b of document.querySelectorAll(".task[data-task]")) b.setAttribute("aria-pressed",String(b.dataset.task===chosen.task));
+  for (const b of document.querySelectorAll("#tier-chips button")) b.setAttribute("aria-pressed",String(b.dataset.tier===chosen.tier));
+  for (const b of document.querySelectorAll("#origin-chips button")) b.setAttribute("aria-pressed",String(b.dataset.origin===chosen.origin));
 }
 function filter() {
   found=index.scenes.filter(matches);
@@ -180,11 +207,19 @@ function navigate() {
     get("notice").textContent="This scene ID is missing from the catalog. "+id;
     return;
   }
-  if (target && !matches(target)) filters.forEach(f=>{f.value="";});
+  if (target && !matches(target)) { get("query").value=""; chosen.task=chosen.tier=chosen.origin=""; syncFilters(); }
   found=index.scenes.filter(matches);
   choose(target || found[0],"replaceState");
 }
-filters.forEach(el=>el.addEventListener(el.type==="search"?"input":"change",()=>{if(index)filter();}));
+get("query").addEventListener("input",()=>{if(index)filter();});
+for (const b of document.querySelectorAll(".task[data-task]")) b.addEventListener("click",()=>{
+  chosen.task = chosen.task===b.dataset.task ? "" : b.dataset.task;   // a second click shows both tasks again
+  syncFilters(); if (index) filter();
+});
+for (const [box,key] of [["tier-chips","tier"],["origin-chips","origin"]]) for (const b of get(box).querySelectorAll("button")) b.addEventListener("click",()=>{
+  chosen[key] = b.dataset[key];
+  syncFilters(); if (index) filter();
+});
 for (const [id,step] of [["previous",-1],["next",1]]) {
   get(id).addEventListener("click",()=>{page+=step;listScenes();});
 }

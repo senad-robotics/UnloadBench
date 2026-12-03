@@ -58,3 +58,24 @@ See docs/assets/FONT-LICENSE.txt for the license text.
 Source Serif 4 and Source Sans 3
 Adobe and the font project authors. SIL Open Font License 1.1.
 See docs/assets/fonts/source-serif-4-OFL.txt and source-sans-3-OFL.txt.
+
+Interactive robot models
+The four models in docs/assets/robots/ show the public robot plugins as the
+benchmark simulates and renders them. Their arm geometry derives from the
+FANUC descriptions above (Apache License 2.0), simplified and repainted for
+the web. Gripper, base, lift, conveyor and sensor mast are the UnloadBench
+authors' models. The poster images beside them are renders of the same files.
+
+Paper and supplement stills
+The stills in docs/assets/figures/ come from the UnloadBench paper and its
+supplementary material: test scenes of each tier, the main-track robots'
+sensor views, the stages of one pick, the robots with their collision bodies,
+and three systems on the same test truck and pallet. The UnloadBench authors
+produced them. wall-trucks.webp and wall-pallets.webp draw all test scenes
+from the preview geometry in docs/assets/catalog-geometry/ and follow its terms.
+
+model-viewer
+docs/assets/vendor/model-viewer.min.js is model-viewer 4.0.0, Copyright
+Google LLC, Apache License 2.0. The bundle includes Lit (BSD-3-Clause) and
+three.js (MIT). See docs/assets/vendor/model-viewer.LICENSES.txt.
+https://github.com/google/model-viewer

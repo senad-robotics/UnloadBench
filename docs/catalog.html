@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Explore all 1,000 UnloadBench test scenes in isometric and plan views. Filter cargo layouts by task, difficulty and source.">
+  <meta name="description" content="Explore all 1,000 UnloadBench test scenes: truck loads and pallets in four difficulty tiers, each with a 3-D preview of its cargo.">
   <title>Test scene catalog · UnloadBench</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="catalog.css?v=3f1711a96">
-  <script src="catalog-render.js?v=catalog4" defer></script>
-  <script src="catalog.js?v=catalog4" defer></script>
+  <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="catalog.css?v=b05dd4840">
+  <script src="catalog-render.js?v=9d7097c4b" defer></script>
+  <script src="catalog.js?v=e5b16035a" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to scenes</a>
@@ -19,33 +20,38 @@
   </div></header>
   <main id="main" class="wrap">
     <div class="intro">
-      <div><h1>Test scene catalog</h1><p>Explore 500 truck loads and 500 pallets across four difficulty tiers.</p></div>
-      <a class="download" href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download geometry</a>
+      <h1>Test Scene Catalog</h1>
+      <p>500 truck loads and 500 pallets in four difficulty tiers. Select a scene to turn it in 3-D. <a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz">Download the geometry</a></p>
     </div>
+
+    <div class="tasks" role="group" aria-label="Task">
+      <button type="button" class="task" data-task="A" aria-pressed="false"><img src="assets/truck-unloading.webp" width="1400" height="788" alt=""><span class="text"><b>Truck unloading</b><span>500 scenes</span></span></button>
+      <button type="button" class="task" data-task="B" aria-pressed="false"><img src="assets/pallet-workcell.webp" width="1400" height="788" alt=""><span class="text"><b>Depalletizing</b><span>500 scenes</span></span></button>
+    </div>
+
     <div class="filters">
-      <label><span>Find a scene</span><input id="query" type="search" placeholder="e.g. truck-0001" autocomplete="off"></label>
-      <label><span>Task</span><select id="task"><option value="">Both tasks</option><option value="A">Truck unloading</option><option value="B">Pallet depalletizing</option></select></label>
-      <label><span>Tier</span><select id="tier"><option value="">All tiers</option><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
-      <label><span>Origin</span><select id="origin"><option value="">All origins</option><option value="procedural">Procedural</option><option value="photo_layout">SCD-derived</option></select></label>
+      <div class="group" role="group" aria-label="Tier"><span class="label">Tier</span><div class="chips" id="tier-chips"><button type="button" data-tier="" aria-pressed="true">All</button><button type="button" data-tier="0" aria-pressed="false">0</button><button type="button" data-tier="1" aria-pressed="false">1</button><button type="button" data-tier="2" aria-pressed="false">2</button><button type="button" data-tier="3" aria-pressed="false">3</button></div></div>
+      <div class="group" role="group" aria-label="Origin"><span class="label">Origin</span><div class="chips" id="origin-chips"><button type="button" data-origin="" aria-pressed="true">All</button><button type="button" data-origin="procedural" aria-pressed="false">Procedural</button><button type="button" data-origin="photo_layout" aria-pressed="false">SCD-derived</button></div></div>
+      <label class="search"><span class="sr-only">Find a scene</span><input id="query" type="search" placeholder="Find a scene, e.g. truck-0001" autocomplete="off"></label>
     </div>
     <p id="notice" role="status">Loading the scene index…</p>
+
     <div id="browser" class="browser" hidden>
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-head"><h2 id="results-title">Scenes</h2><span id="count"></span></div>
+        <ul id="rows" class="cards"></ul>
+        <div class="pages"><button type="button" id="previous">Previous</button><output id="page"></output><button type="button" id="next">Next</button></div>
+      </section>
       <section id="detail" aria-labelledby="scene-id">
         <div class="detail-head"><div><h2 id="scene-id"></h2><span id="carrier"></span></div><button class="share" id="copy" type="button">Copy scene link</button></div>
         <div id="copy-fallback" hidden><label><span>Scene link</span><input id="link" readonly></label></div>
         <figure>
-          <div class="plan-head"><strong>Cargo geometry</strong><div class="views" role="group" aria-label="Geometry view"><button type="button" id="iso" aria-pressed="true">Isometric</button><button type="button" id="top" aria-pressed="false">Top view</button></div></div>
-          <div class="viewport"><div id="plan" role="img"></div><span id="render-status" role="status"></span></div>
-          <figcaption><span class="ramp" aria-hidden="true"></span><span id="legend">Cargo height, low to high</span></figcaption>
+          <div class="plan-head"><div class="views" role="group" aria-label="Geometry view"><button type="button" id="iso" aria-pressed="true">3-D</button><button type="button" id="top" aria-pressed="false">Top view</button><button type="button" id="reset">Reset</button></div></div>
+          <div class="viewport"><div id="plan" role="img" tabindex="0"></div><span id="render-status" role="status"></span></div>
         </figure>
         <dl class="facts"><div><dt>Task</dt><dd id="detail-task"></dd></div><div><dt>Tier</dt><dd id="detail-tier"></dd></div>
           <div><dt>Cargo items</dt><dd id="items"></dd></div><div><dt>Carrier footprint</dt><dd id="deck"></dd></div></dl>
         <details class="credit"><summary>Source and reuse</summary><p id="terms"></p><p id="credit"></p><p id="references"></p><p id="sheet-notice"></p></details>
-      </section>
-      <section class="results" aria-labelledby="results-title">
-        <div class="results-head"><h2 id="results-title">Matching scenes</h2><span id="count"></span></div>
-        <ul id="rows"></ul>
-        <div class="pages"><button type="button" id="previous">Previous</button><output id="page"></output><button type="button" id="next">Next</button></div>
       </section>
     </div>
     <noscript>Enable JavaScript to filter scenes and open their previews.</noscript>

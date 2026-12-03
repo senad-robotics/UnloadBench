@@ -46,16 +46,28 @@ const catalogDrawing = (() => {
     const low = [169,117,71], high = [248,207,151];
     return "rgb("+low.map((x,i)=>Math.round((x+(high[i]-x)*fraction)*light)).join(",")+")";
   }
-  function draw(container, scene, solids, mode) {
-    // Camera is on the open (-X) end of the carrier and looks down towards the load.
+  // The default view stands on the open (-X) end of the carrier and looks down towards the load.
+  const defaultView = {yaw:-30, elev:33.367};
+  // The picture as plain geometry: the deck and the visible faces from back to front, in pixels of a width x height frame.
+  function layout(scene, solids, mode, view) {
     const top = mode==="top";
-    const horizontal = top ? [1,0,0] : [.8660254,-.5,0];
-    const up = top ? [0,1,0] : [.275,.476314,.835165];
-    const camera = top ? [0,0,1] : [-.41758,-.72327,.55];
+    const yaw = ((view && Number.isFinite(view.yaw)) ? view.yaw : defaultView.yaw) * Math.PI/180;
+    const elev = Math.min(85,Math.max(8,(view && Number.isFinite(view.elev)) ? view.elev : defaultView.elev)) * Math.PI/180;
+    const [cy,sy,ce,se] = [Math.cos(yaw),Math.sin(yaw),Math.cos(elev),Math.sin(elev)];
+    const horizontal = top ? [1,0,0] : [cy,sy,0];
+    const up = top ? [0,1,0] : [-sy*se,cy*se,ce];
+    const camera = top ? [0,0,1] : [sy*ce,-cy*ce,se];
     const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
     const project = p=>[dot(p,horizontal),-dot(p,up),dot(p,camera)];
     const length=scene.length*1000, halfWidth=scene.width*500;
-    const deck=[[0,-halfWidth,0],[length,-halfWidth,0],[length,halfWidth,0],[0,halfWidth,0]].map(project);
+    let near=0, far=length;
+    if (view && view.fit && solids.length) {
+      // The deck drawn around the load alone: a long carrier leaves most of its floor empty behind the first rows.
+      let lo=Infinity, hi=-Infinity;
+      for (const solid of solids) for (const p of solid.vertices) { if (p[0]<lo) lo=p[0]; if (p[0]>hi) hi=p[0]; }
+      near=Math.max(0,Math.min(lo-350,0)); far=Math.min(length,hi+350);
+    }
+    const deck=[[near,-halfWidth,0],[far,-halfWidth,0],[far,halfWidth,0],[near,halfWidth,0]].map(project);
     const all = deck.slice(), faces=[];
     const highest=solids.reduce((peak,s)=>Math.max(peak,s.height),1);
     for (const solid of solids) {
@@ -72,19 +84,58 @@ const catalogDrawing = (() => {
         faces.push({points:p, depth:p.reduce((v,p)=>v+p[2],0)/p.length, color:cargoColor(Math.max(0,solid.height/highest),light)});
       }
     }
-    const xs=all.map(p=>p[0]), ys=all.map(p=>p[1]);
-    const [x0,x1,y0,y1]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];
-    const width=800,height=365,scale=Math.min((width-54)/(x1-x0),(height-48)/(y1-y0));
+    let x0=Infinity, x1=-Infinity, y0=Infinity, y1=-Infinity;
+    for (const p of all) { if (p[0]<x0) x0=p[0]; if (p[0]>x1) x1=p[0]; if (p[1]<y0) y0=p[1]; if (p[1]>y1) y1=p[1]; }
+    const width=(view && view.width) || 800, height=(view && view.height) || 365, pad=(view && view.pad!==undefined) ? view.pad : 27;
+    const scale=Math.min((width-2*pad)/(x1-x0),(height-2*pad+6)/(y1-y0));
     const pixel=([x,y])=>[width/2+(x-(x0+x1)/2)*scale,height/2+(y-(y0+y1)/2)*scale];
-    const poly=points=>points.map(p=>pixel(p).map(v=>v.toFixed(2)).join(",")).join(" ");
-    const svg=elem("svg",{viewBox:"0 0 800 365","aria-hidden":"true","focusable":"false"});
-    const group=elem("g",{"stroke-linejoin":"round","stroke-width":.68,stroke:"#614e43"});
-    svg.append(elem("polygon",{points:poly(deck),fill:"#31425a",stroke:"#95a9bd","stroke-width":1.4}));
-    for (const face of faces.sort((a,b)=>a.depth-b.depth)) {
-      group.append(elem("polygon",{points:poly(face.points),fill:face.color}));
-    }
+    faces.sort((a,b)=>a.depth-b.depth);
+    return {width, height, deck:deck.map(pixel), faces:faces.map(face=>({color:face.color, points:face.points.map(pixel)}))};
+  }
+  function draw(container, scene, solids, mode, view) {
+    const picture=layout(scene,solids,mode,view);
+    const poly=points=>points.map(p=>p.map(v=>v.toFixed(2)).join(",")).join(" ");
+    const svg=elem("svg",{viewBox:"0 0 "+picture.width+" "+picture.height,"aria-hidden":"true","focusable":"false"});
+    const group=elem("g",{"stroke-linejoin":"round","stroke-width":(view && view.stroke) || .68,stroke:(view && view.edge) || "#614e43"});
+    svg.append(elem("polygon",{points:poly(picture.deck),fill:(view && view.deck) || "#31425a",stroke:(view && view.deckEdge) || "#95a9bd","stroke-width":1.4}));
+    for (const face of picture.faces) group.append(elem("polygon",{points:poly(face.points),fill:face.color}));
     svg.append(group);
     container.replaceChildren(svg);
   }
-  return {body,draw};
+  // The same picture on a canvas, for the many small previews of a list.
+  function paint(canvas, scene, solids, mode, view) {
+    const picture=layout(scene,solids,mode,view), ratio=Math.min(2,window.devicePixelRatio || 1);
+    canvas.width=Math.round(picture.width*ratio); canvas.height=Math.round(picture.height*ratio);
+    const g=canvas.getContext("2d");
+    g.setTransform(ratio,0,0,ratio,0,0); g.clearRect(0,0,picture.width,picture.height); g.lineJoin="round";
+    const trace=points=>{ g.beginPath(); points.forEach((p,i)=>i ? g.lineTo(p[0],p[1]) : g.moveTo(p[0],p[1])); g.closePath(); };
+    trace(picture.deck); g.fillStyle=(view && view.deck) || "#31425a"; g.fill(); g.strokeStyle=(view && view.deckEdge) || "#95a9bd"; g.lineWidth=1; g.stroke();
+    g.strokeStyle=(view && view.edge) || "#614e43"; g.lineWidth=(view && view.stroke) || .68;
+    for (const face of picture.faces) { trace(face.points); g.fillStyle=face.color; g.fill(); g.stroke(); }
+  }
+  // Dragging turns the view about the vertical axis and tilts it; redraw(view) is called with the new angles.
+  function orbit(target, view, redraw) {
+    let start=null, frame=0;
+    const paint=()=>{frame=0;redraw(view);};
+    target.style.touchAction="pan-y"; target.style.cursor="grab";
+    target.addEventListener("pointerdown",event=>{
+      if (event.button!==undefined && event.button!==0) return;
+      start={x:event.clientX,y:event.clientY,yaw:view.yaw,elev:view.elev};
+      target.setPointerCapture?.(event.pointerId); target.style.cursor="grabbing";
+    });
+    target.addEventListener("pointermove",event=>{
+      if (!start) return;
+      view.yaw=start.yaw-(event.clientX-start.x)*.45;
+      view.elev=Math.min(80,Math.max(10,start.elev+(event.clientY-start.y)*.3));
+      if (!frame) frame=requestAnimationFrame(paint);
+    });
+    const end=()=>{start=null;target.style.cursor="grab";};
+    target.addEventListener("pointerup",end); target.addEventListener("pointercancel",end);
+    target.addEventListener("keydown",event=>{
+      const step={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,4],ArrowDown:[0,-4]}[event.key];
+      if (!step) return;
+      event.preventDefault(); view.yaw+=step[0]; view.elev=Math.min(80,Math.max(10,view.elev+step[1])); redraw(view);
+    });
+  }
+  return {body,draw,paint,orbit,defaultView};
 })();

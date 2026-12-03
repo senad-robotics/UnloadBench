@@ -33,6 +33,10 @@ Component-specific terms
   https://creativecommons.org/licenses/by/4.0/
 * Barlow fonts in docs/assets/ retain the SIL Open Font License 1.1.
   See docs/assets/FONT-LICENSE.txt.
+* model-viewer in docs/assets/vendor/ retains Apache-2.0. Its bundled Lit and
+  three.js parts retain BSD-3-Clause and MIT.
+* FANUC arm geometry inside the robot models in docs/assets/robots/ retains
+  Apache-2.0. See NOTICE.
 * Separately installed dependencies remain under their own licenses.
 
 This notice applies to the files offered in this release. Earlier grants for

@@ -17,6 +17,7 @@
   <meta name="citation_author" content="Hua Li">
   <meta name="citation_author" content="Fei Qiao">
   <meta name="citation_pdf_url" content="https://senad-robotics.github.io/UnloadBench/paper/UnloadBench.pdf">
+  <meta name="citation_arxiv_id" content="2612.02100">
   <meta property="og:type" content="website">
   <meta property="og:title" content="UnloadBench — Robotic Truck Unloading and Depalletizing">
   <meta property="og:description" content="A closed-loop robotics benchmark with 1,000 test scenes. Read the paper, explore the scenes, and evaluate your policy.">
@@ -24,8 +25,9 @@
   <title>UnloadBench · Robotic Truck Unloading and Depalletizing</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=3ab05ac6c">
-  <script src="site.js?v=cda60cc4a" defer></script>
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=a1668bda5">
+  <script src="site.js?v=0d19097a9" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -55,6 +57,7 @@
       </ul>
       <nav class="resource-links" aria-label="Project resources">
         <a class="paper-action" href="paper/UnloadBench.pdf?v=125c58905" type="application/pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5z M14 3v5h5 M9 13h6 M9 17h4"/></svg><span>Paper PDF</span></a>
+        <a href="https://arxiv.org/abs/2612.02100"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v4H3z M5 8v12h14V8 M10 12h4"/></svg><span>arXiv</span></a>
         <a href="https://github.com/senad-robotics/UnloadBench"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5 M16 7l5 5-5 5 M14 4l-4 16"/></svg><span>Code</span></a>
         <a href="catalog.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z M3 7v10l9 5 9-5V7 M12 12v10"/></svg><span>Scenes</span></a>
       </nav>
@@ -68,82 +71,312 @@
       <video tabindex="0" width="1920" height="1080" controls playsinline preload="metadata" poster="assets/benchmark-film-poster.webp?v=b510edf4e" aria-label="UnloadBench project film"><source src="assets/benchmark-film.mp4?v=8ea103c85" type="video/mp4"><a href="assets/benchmark-film.mp4?v=8ea103c85">Watch the project film (MP4)</a></video>
     </figure>
 
-    <section class="abstract spread" id="paper" aria-labelledby="abstract-title">
-      <div class="rail"><h2 id="abstract-title">Abstract</h2></div>
-      <div class="body"><p>Can a robot that picks one carton reliably unload an entire truck? UnloadBench evaluates truck unloading and depalletizing in 1,000 frozen scenes. Robots act on sensor streams, proprioception and a shipment manifest. The simulator independently verifies deliveries, disturbance and damage to the remaining load. We calibrate scenes against photographs, manifests and reviewed picks from real deployments. With the same pick executor, our dual world model scores 38.8 on trucks and 74.3 on pallets, compared with 68.4 and 89.0 for a privileged oracle. Occlusion inside the truck leaves a much wider gap than on pallets viewed from above.</p></div>
-    </section>
+    <div class="doc">
+      <section class="abstract" id="paper" aria-labelledby="abstract-title">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Can a robot that picks one carton reliably unload an entire truck? UnloadBench evaluates truck unloading and depalletizing in 1,000 frozen scenes. Robots act on sensor streams, proprioception and a shipment manifest. The simulator independently verifies deliveries, disturbance and damage to the remaining load. We calibrate scenes against photographs, manifests and reviewed picks from real deployments. With the same pick executor, our dual world model scores 38.8 on trucks and 74.3 on pallets, compared with 68.4 and 89.0 for a privileged oracle. Occlusion inside the truck leaves a much wider gap than on pallets viewed from above.</p>
+      </section>
 
+      <hr>
+      <section id="benchmark" aria-labelledby="benchmark-title">
+        <h2 id="benchmark-title">Overview of UnloadBench</h2>
+        <figure><a href="assets/benchmark-overview.webp"><img src="assets/benchmark-overview.webp" width="2182" height="1267" loading="lazy" alt="Overview of UnloadBench: five robots across truck and pallet workcells, calibration against real loads, the closed loop on the robot's own sensors, and physical validity checks"></a></figure>
+        <p>Each removal changes what the robot can see and which cartons still have support. A system sees only the robot's sensors and the shipment manifest. Every pick is simulated physically, and the simulator keeps the score. The benchmark spans 2 tasks, 4 difficulty tiers, 7 carrier types, 5 lighting presets and 5 robots.</p>
+      </section>
 
-    <section class="section" id="benchmark">
-      <div class="rail"><h2>Benchmark overview</h2></div>
-      <div class="body">
-      <p class="section-intro">Each removal changes what the robot can see and which cartons still have support. The two tasks approach the load from different directions.</p>
-      </div>
-      <figure class="wide"><a href="assets/benchmark-overview.webp"><img src="assets/benchmark-overview.webp" width="2182" height="1267" loading="lazy" alt="Overview of UnloadBench: five robots across truck and pallet workcells, calibration against real loads, the closed loop on the robot's own sensors, and physical validity checks"></a><figcaption>Overview of the benchmark. Select the figure to open it at full size.</figcaption></figure>
-      <div class="body">
-      <div class="workcells">
-        <figure><img src="assets/truck-unloading.webp" loading="lazy" alt="A mobile blue FANUC robot reaches into a truck through the loading door"><figcaption><h3>Truck unloading</h3><p>A mobile FANUC M-710iD/70 works inward from the loading door.</p></figcaption></figure>
-        <figure><img src="assets/pallet-workcell.webp" loading="lazy" alt="A blue FANUC palletizing cell unloads cartons from a mixed pallet on the floor"><figcaption><h3>Depalletizing</h3><p>A FANUC R-2000iC/165F cell picks from a mixed pallet viewed from above.</p></figcaption></figure>
-      </div>
-      </div>
-    </section>
+      <hr>
+      <section id="tasks" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Truck Unloading and Depalletizing</h2>
+        <div class="pair">
+          <figure class="tagged"><img src="assets/truck-unloading.webp" width="1400" height="788" loading="lazy" alt="A mobile blue FANUC robot reaches into a truck through the loading door"><figcaption>task A, truck unloading</figcaption></figure>
+          <figure class="tagged"><img src="assets/pallet-workcell.webp" width="1400" height="788" loading="lazy" alt="A blue FANUC palletizing cell unloads cartons from a mixed pallet on the floor"><figcaption>task B, depalletizing</figcaption></figure>
+        </div>
+        <p>Trucks are unloaded item by item onto the robot's conveyor, from containers, a semi-trailer and a box truck. Pallets stacked up to 1.8 m are cleared onto a cell conveyor. Each task has 500 frozen test scenes.</p>
+      </section>
 
-    <section class="section" id="scenes">
-      <div class="rail"><h2>1,000 test scenes</h2><a class="text-link" href="catalog.html">Explore the catalog</a></div>
-      <div class="body">
-      <dl class="scene-stats">
-        <div><dt>Truck scenes</dt><dd>500</dd></div>
-        <div><dt>Pallet scenes</dt><dd>500</dd></div>
-        <div><dt>Cargo items</dt><dd>158,284</dd></div>
-      </dl>
-      <p class="section-intro">Both tasks have 125 scenes per difficulty tier. The site photograph and simulation below show truck loads of comparable difficulty.</p>
-      <div class="paired">
-        <figure><img src="assets/real-load.webp" loading="lazy" alt="Tilted and dented cartons in a truck after the load shifted in transit"><figcaption>Site photograph courtesy of SENAD. Shipping labels have been blurred.</figcaption></figure>
-        <figure><img src="assets/matched-layout.webp" loading="lazy" alt="Uneven rows of cartons inside a simulated truck, with gaps between the stacks"><figcaption>Test scene of comparable difficulty, rendered by the UnloadBench authors.</figcaption></figure>
-      </div>
-      <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz">Download scene geometry</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip">Download materials</a></p>
-      </div>
-    </section>
+      <hr>
+      <section id="robots" aria-labelledby="robots-title">
+        <h2 id="robots-title">Four Public Robot Plugins</h2>
+        <div class="robot-row" id="robot-row">
+          <figure><div class="robot-view" data-robot="ub_mobile_m710"><div class="poster"><img src="assets/robots/ub_mobile_m710.webp" width="600" height="588" loading="lazy" alt="Mobile unloader with a blue FANUC M-710iD/70 arm, a white base with a conveyor, a sensor mast and a cup gripper"></div></div><figcaption>FANUC M-710iD/70</figcaption></figure>
+          <figure><div class="robot-view" data-robot="ub_cell_r2000"><div class="poster"><img src="assets/robots/ub_cell_r2000.webp" width="600" height="588" loading="lazy" alt="Fixed cell with a blue FANUC R-2000iC/165F arm, a foam gripper, a conveyor and an overhead camera"></div></div><figcaption>FANUC R-2000iC/165F</figcaption></figure>
+          <figure><div class="robot-view" data-robot="ub_mobile_m20"><div class="poster"><img src="assets/robots/ub_mobile_m20.webp" width="600" height="588" loading="lazy" alt="Mobile unloader with a blue FANUC M-20iD/35 arm"></div></div><figcaption>FANUC M-20iD/35</figcaption></figure>
+          <figure><div class="robot-view" data-robot="ub_mobile_crx30"><div class="poster"><img src="assets/robots/ub_mobile_crx30.webp" width="600" height="588" loading="lazy" alt="Mobile unloader with a white collaborative FANUC CRX-30iA arm"></div></div><figcaption>FANUC CRX-30iA</figcaption></figure>
+        </div>
+        <p id="robot-hint">A robot is a plugin: a YAML file names the arm, the gripper, the base and the sensors, so the same scenes rank different robots. <span>Drag a model to turn it.</span></p>
+      </section>
 
-    <section class="section" id="results">
-      <div class="rail"><h2>Results</h2></div>
-      <div class="body">
-      <p>The main comparison in Table 2 covers the full test split. The UnloadBench Score (UBS) rewards verified deliveries and penalizes disturbance and damage. Effective cases per hour (eCPH) includes the time cost of damage and unfinished work. Each tier carries equal weight within its task.</p>
-      <div class="table-wrap"><table><caption>Full test split · 500 truck scenes and 500 pallet scenes</caption>
-        <thead><tr><th rowspan="2" scope="col">Method</th><th colspan="2" scope="colgroup">Truck unloading</th><th colspan="2" scope="colgroup">Depalletizing</th></tr><tr><th>UBS</th><th>eCPH</th><th>UBS</th><th>eCPH</th></tr></thead>
-        <tbody><tr><th scope="row">Reference stack</th><td>3.4</td><td>20</td><td>49.6</td><td>105</td></tr>
-          <tr class="ours"><th scope="row">Dual world model (ours)</th><td>38.8</td><td>53</td><td>74.3</td><td>140</td></tr>
-          <tr><th scope="row">Privileged oracle*</th><td>68.4</td><td>83</td><td>89.0</td><td>199</td></tr></tbody></table></div>
-      <p class="note">* The oracle receives ground truth and serves as an unranked reference.</p>
-      <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/paper-comparison.md">Full comparison protocol</a><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/scoring.md">Score definitions</a></p>
-      </div>
-    </section>
+      <hr>
+      <section id="scenes" aria-labelledby="scenes-title">
+        <h2 id="scenes-title">1,000 Frozen Test Scenes</h2>
+        <figure class="wall" data-family="truck"><div class="bands" aria-hidden="true"><span>tier 0</span><span>tier 1</span><span>tier 2</span><span>tier 3</span></div><div class="wall-view"><img src="assets/figures/wall-trucks.webp" width="2100" height="1280" loading="lazy" alt="All 500 truck test scenes as small 3-D drawings, five rows for each tier"></div></figure>
+        <figure class="wall" data-family="pallet"><div class="bands" aria-hidden="true"><span>tier 0</span><span>tier 1</span><span>tier 2</span><span>tier 3</span></div><div class="wall-view"><img src="assets/figures/wall-pallets.webp" width="2100" height="1280" loading="lazy" alt="All 500 pallet test scenes as small 3-D drawings, five rows for each tier"></div></figure>
+        <p>Every test scene, drawn from its released geometry: 500 truck loads (top) and 500 pallets (bottom) with 158,284 cargo items, frozen after settling in physics. Select a scene to turn it in the catalog.</p>
+        <p class="links"><a href="catalog.html">Scene catalog</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/scenes.json.gz">Scene geometry</a><a href="https://github.com/senad-robotics/UnloadBench/releases/download/v1.7.0/materials.zip">Materials</a><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/scenes.md">Scene guide</a></p>
+      </section>
 
-    <section class="section" id="evaluation">
-      <div class="rail"><h2>Evaluate your policy</h2></div>
-      <div class="body">
-      <p id="toolkit">From the repository root, run the commands below to test the policy interface on truck and pallet fixtures. To compare against the paper, package the policy in a Linux container and request a run. Maintainers review the image and hardware requirements before scheduling it on the private Isaac Sim evaluator.</p>
-      <pre><code>python -m pip install ".[policy]"
+      <hr>
+      <section id="tiers" aria-labelledby="tiers-title">
+        <h2 id="tiers-title">Four Tiers of Difficulty</h2>
+        <div class="grid5 tagged">
+          <figure><a href="catalog.html#truck-0001"><img src="assets/figures/scene-truck-0-0.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0001, tier 0: one carton type in straight columns"></a><figcaption>tier 0 · 247 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0002"><img src="assets/figures/scene-truck-0-1.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0002, tier 0: one carton type in straight columns"></a><figcaption>tier 0 · 242 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0003"><img src="assets/figures/scene-truck-0-2.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0003, tier 0: one carton type in straight columns"></a><figcaption>tier 0 · 250 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0004"><img src="assets/figures/scene-truck-0-3.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0004, tier 0: one carton type in straight columns"></a><figcaption>tier 0 · 242 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0005"><img src="assets/figures/scene-truck-0-4.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0005, tier 0: one carton type in straight columns"></a><figcaption>tier 0 · 247 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0126"><img src="assets/figures/scene-truck-1-0.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0126, tier 1: mixed cartons with a ragged front"></a><figcaption>tier 1 · 216 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0127"><img src="assets/figures/scene-truck-1-1.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0127, tier 1: mixed cartons with a ragged front"></a><figcaption>tier 1 · 118 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0128"><img src="assets/figures/scene-truck-1-2.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0128, tier 1: mixed cartons with a ragged front"></a><figcaption>tier 1 · 397 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0129"><img src="assets/figures/scene-truck-1-3.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0129, tier 1: mixed cartons with a ragged front"></a><figcaption>tier 1 · 210 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0130"><img src="assets/figures/scene-truck-1-4.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0130, tier 1: mixed cartons with a ragged front"></a><figcaption>tier 1 · 282 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0251"><img src="assets/figures/scene-truck-2-0.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0251, tier 2: many small parcels, gaps and leaning cartons"></a><figcaption>tier 2 · 263 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0252"><img src="assets/figures/scene-truck-2-1.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0252, tier 2: many small parcels, gaps and leaning cartons"></a><figcaption>tier 2 · 222 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0253"><img src="assets/figures/scene-truck-2-2.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0253, tier 2: many small parcels, gaps and leaning cartons"></a><figcaption>tier 2 · 348 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0254"><img src="assets/figures/scene-truck-2-3.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0254, tier 2: many small parcels, gaps and leaning cartons"></a><figcaption>tier 2 · 548 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0255"><img src="assets/figures/scene-truck-2-4.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0255, tier 2: many small parcels, gaps and leaning cartons"></a><figcaption>tier 2 · 366 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0376"><img src="assets/figures/scene-truck-3-0.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0376, tier 3: a load that shifted in transit, with cartons on the floor"></a><figcaption>tier 3 · 352 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0377"><img src="assets/figures/scene-truck-3-1.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0377, tier 3: a load that shifted in transit, with cartons on the floor"></a><figcaption>tier 3 · 322 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0378"><img src="assets/figures/scene-truck-3-2.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0378, tier 3: a load that shifted in transit, with cartons on the floor"></a><figcaption>tier 3 · 545 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0379"><img src="assets/figures/scene-truck-3-3.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0379, tier 3: a load that shifted in transit, with cartons on the floor"></a><figcaption>tier 3 · 355 items</figcaption></figure>
+          <figure><a href="catalog.html#truck-0380"><img src="assets/figures/scene-truck-3-4.webp" width="640" height="480" loading="lazy" alt="Test scene truck-0380, tier 3: a load that shifted in transit, with cartons on the floor"></a><figcaption>tier 3 · 430 items</figcaption></figure>
+        </div>
+        <div class="strip tagged">
+          <figure><a href="catalog.html#pallet-0001"><img src="assets/figures/scene-pallet-0-0.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0001, tier 0: full layers of one case"></a><figcaption>tier 0 · 20 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0002"><img src="assets/figures/scene-pallet-0-1.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0002, tier 0: full layers of one case"></a><figcaption>tier 0 · 64 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0003"><img src="assets/figures/scene-pallet-0-2.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0003, tier 0: full layers of one case"></a><figcaption>tier 0 · 32 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0004"><img src="assets/figures/scene-pallet-0-3.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0004, tier 0: full layers of one case"></a><figcaption>tier 0 · 24 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0126"><img src="assets/figures/scene-pallet-1-0.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0126, tier 1: mixed cases on a level stack"></a><figcaption>tier 1 · 37 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0127"><img src="assets/figures/scene-pallet-1-1.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0127, tier 1: mixed cases on a level stack"></a><figcaption>tier 1 · 57 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0128"><img src="assets/figures/scene-pallet-1-2.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0128, tier 1: mixed cases on a level stack"></a><figcaption>tier 1 · 40 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0129"><img src="assets/figures/scene-pallet-1-3.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0129, tier 1: mixed cases on a level stack"></a><figcaption>tier 1 · 28 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0251"><img src="assets/figures/scene-pallet-2-0.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0251, tier 2: a mixed stack with a fallen part"></a><figcaption>tier 2 · 22 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0252"><img src="assets/figures/scene-pallet-2-1.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0252, tier 2: a mixed stack with a fallen part"></a><figcaption>tier 2 · 21 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0253"><img src="assets/figures/scene-pallet-2-2.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0253, tier 2: a mixed stack with a fallen part"></a><figcaption>tier 2 · 19 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0254"><img src="assets/figures/scene-pallet-2-3.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0254, tier 2: a mixed stack with a fallen part"></a><figcaption>tier 2 · 41 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0376"><img src="assets/figures/scene-pallet-3-0.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0376, tier 3: a mixed stack with a collapsed corner"></a><figcaption>tier 3 · 25 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0377"><img src="assets/figures/scene-pallet-3-1.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0377, tier 3: a mixed stack with a collapsed corner"></a><figcaption>tier 3 · 33 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0378"><img src="assets/figures/scene-pallet-3-2.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0378, tier 3: a mixed stack with a collapsed corner"></a><figcaption>tier 3 · 15 items</figcaption></figure>
+          <figure><a href="catalog.html#pallet-0379"><img src="assets/figures/scene-pallet-3-3.webp" width="640" height="480" loading="lazy" alt="Test scene pallet-0379, tier 3: a mixed stack with a collapsed corner"></a><figcaption>tier 3 · 27 items</figcaption></figure>
+        </div>
+        <p>Loads run from one carton type in straight columns (tier 0) to loads that shifted in transit and partly collapsed (tier 3). The first test scenes of each tier, path-traced in Isaac Sim, rotate through five truck carriers, two pallet types and five lighting presets.</p>
+      </section>
+
+      <hr>
+      <section id="calibration" aria-labelledby="calibration-title">
+        <h2 id="calibration-title">Calibrated to Real Loads</h2>
+        <div class="pair photos">
+          <figure class="tagged"><img src="assets/real-load.webp" width="465" height="232" loading="lazy" alt="Tilted and dented cartons in a truck after the load shifted in transit"><figcaption>site photograph</figcaption></figure>
+          <figure class="tagged"><img src="assets/matched-layout.webp" width="465" height="232" loading="lazy" alt="Uneven rows of cartons inside a simulated truck, with gaps between the stacks"><figcaption>test scene of comparable difficulty</figcaption></figure>
+        </div>
+        <p>The tiers are tuned against 181 rated photographs of real loads from customer sites, 52 carton types from delivery records, 379 planning snapshots and 1,125 reviewed robot picks. 183 test scenes carry carton walls rebuilt from 366 photographs of the Stacked Carton Dataset. The site photograph is courtesy of SENAD, with its shipping labels blurred.</p>
+      </section>
+
+      <hr>
+      <section id="protocol" aria-labelledby="protocol-title">
+        <h2 id="protocol-title">What the Robots See</h2>
+        <div class="grid3 tagged">
+          <figure><img src="assets/figures/see-mast-rgb.webp" width="760" height="633" loading="lazy" alt="Color image of a truck load from the mobile unloader's mast camera, with its own arm in view"><figcaption>mast camera, RGB</figcaption></figure>
+          <figure><img src="assets/figures/see-mast-depth.webp" width="760" height="633" loading="lazy" alt="Structured-light depth image from the mast camera"><figcaption>mast camera, depth</figcaption></figure>
+          <figure><img src="assets/figures/see-mast-labels.webp" width="760" height="633" loading="lazy" alt="Per-pixel carton face labels on the mast camera's pixel grid"><figcaption>face labels, for training</figcaption></figure>
+          <figure><img src="assets/figures/see-body-left.webp" width="760" height="475" loading="lazy" alt="Depth image from the left body camera"><figcaption>body camera, left</figcaption></figure>
+          <figure><img src="assets/figures/see-body-middle.webp" width="760" height="475" loading="lazy" alt="Depth image from the middle body camera"><figcaption>body camera, middle</figcaption></figure>
+          <figure><img src="assets/figures/see-body-right.webp" width="760" height="475" loading="lazy" alt="Depth image from the right body camera"><figcaption>body camera, right</figcaption></figure>
+          <figure><img src="assets/figures/see-overhead-rgb.webp" width="760" height="570" loading="lazy" alt="Color image of a pallet from the cell's overhead camera"><figcaption>overhead camera, RGB</figcaption></figure>
+          <figure><img src="assets/figures/see-overhead-depth.webp" width="760" height="570" loading="lazy" alt="Depth image of the pallet from the overhead camera"><figcaption>overhead camera, depth</figcaption></figure>
+          <figure><img src="assets/figures/see-overhead-labels.webp" width="760" height="570" loading="lazy" alt="Per-pixel carton face labels on the overhead camera's pixel grid"><figcaption>face labels, for training</figcaption></figure>
+        </div>
+        <p>A system receives the sensor streams of its robot, joint states and the shipment manifest, never item poses or masses. Depth passes through a structured-light model with noise, shadows and dropouts. 300,800 labeled depth frames are released for training.</p>
+      </section>
+
+      <hr>
+      <section id="pick" aria-labelledby="pick-title">
+        <h2 id="pick-title">One Pick in Eight Stages</h2>
+        <div class="strip tagged">
+          <figure><img src="assets/figures/pick-truck-0.webp" width="640" height="360" loading="lazy" alt="The mobile unloader takes a carton from a truck load: pre-grasp"><figcaption>pre-grasp, 5 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-truck-1.webp" width="640" height="360" loading="lazy" alt="The mobile unloader takes a carton from a truck load: approach"><figcaption>approach, 7 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-truck-2.webp" width="640" height="360" loading="lazy" alt="The mobile unloader takes a carton from a truck load: pull-out"><figcaption>pull-out, 10 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-truck-3.webp" width="640" height="360" loading="lazy" alt="The mobile unloader takes a carton from a truck load: raise"><figcaption>raise, 13 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-truck-4.webp" width="640" height="360" loading="lazy" alt="The mobile unloader takes a carton from a truck load: retract"><figcaption>retract, 15 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-truck-5.webp" width="640" height="360" loading="lazy" alt="The mobile unloader takes a carton from a truck load: swing"><figcaption>swing, 18 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-truck-6.webp" width="640" height="360" loading="lazy" alt="The mobile unloader takes a carton from a truck load: transit"><figcaption>transit, 20 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-truck-7.webp" width="640" height="360" loading="lazy" alt="The mobile unloader takes a carton from a truck load: place"><figcaption>place, 30 s</figcaption></figure>
+        </div>
+        <div class="strip tagged">
+          <figure><img src="assets/figures/pick-pallet-0.webp" width="640" height="360" loading="lazy" alt="The pallet cell takes a carton from a pallet: pre-grasp"><figcaption>pre-grasp, 1 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-pallet-1.webp" width="640" height="360" loading="lazy" alt="The pallet cell takes a carton from a pallet: approach"><figcaption>approach, 5 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-pallet-2.webp" width="640" height="360" loading="lazy" alt="The pallet cell takes a carton from a pallet: pull-out"><figcaption>pull-out, 7 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-pallet-3.webp" width="640" height="360" loading="lazy" alt="The pallet cell takes a carton from a pallet: retract"><figcaption>retract, 8 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-pallet-4.webp" width="640" height="360" loading="lazy" alt="The pallet cell takes a carton from a pallet: swing"><figcaption>swing, 9 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-pallet-5.webp" width="640" height="360" loading="lazy" alt="The pallet cell takes a carton from a pallet: transit"><figcaption>transit, 10 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-pallet-6.webp" width="640" height="360" loading="lazy" alt="The pallet cell takes a carton from a pallet: place"><figcaption>place, 16 s</figcaption></figure>
+          <figure><img src="assets/figures/pick-pallet-7.webp" width="640" height="360" loading="lazy" alt="The pallet cell takes a carton from a pallet: release"><figcaption>release, 21 s</figcaption></figure>
+        </div>
+        <p>The system names a pick: a face point, its normal and the cups to open. The benchmark's executor stages the base, approaches, seals, pulls out, carries and places the item in physics.</p>
+      </section>
+
+      <hr>
+      <section id="validity" aria-labelledby="validity-title">
+        <h2 id="validity-title">Physically Valid</h2>
+        <div class="pair wipes">
+          <figure class="wipe"><div class="wipe-view"><span class="wipe-name">FANUC M-710iD/70</span><img src="assets/figures/bodies-m710-hulls.webp" width="760" height="570" loading="lazy" alt="The collision bodies of the mobile unloader with the FANUC M-710iD/70, drawn in blue"><img class="top" src="assets/figures/bodies-m710-render.webp" width="760" height="570" loading="lazy" alt="The mobile unloader with the FANUC M-710iD/70 carrying a carton out of a truck"><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" value="66" aria-label="FANUC M-710iD/70: share of the picture shown as rendered"></div></figure>
+          <figure class="wipe"><div class="wipe-view"><span class="wipe-name">FANUC R-2000iC/165F</span><img src="assets/figures/bodies-r2000-hulls.webp" width="760" height="570" loading="lazy" alt="The collision bodies of the pallet cell with the FANUC R-2000iC/165F, drawn in blue"><img class="top" src="assets/figures/bodies-r2000-render.webp" width="760" height="570" loading="lazy" alt="The pallet cell with the FANUC R-2000iC/165F carrying a carton from a pallet"><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" value="62" aria-label="FANUC R-2000iC/165F: share of the picture shown as rendered"></div></figure>
+          <figure class="wipe"><div class="wipe-view"><span class="wipe-name">FANUC M-20iD/35</span><img src="assets/figures/bodies-m20-hulls.webp" width="760" height="570" loading="lazy" alt="The collision bodies of the mobile unloader with the FANUC M-20iD/35, drawn in blue"><img class="top" src="assets/figures/bodies-m20-render.webp" width="760" height="570" loading="lazy" alt="The mobile unloader with the FANUC M-20iD/35 carrying a carton out of a truck"><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" value="64" aria-label="FANUC M-20iD/35: share of the picture shown as rendered"></div></figure>
+          <figure class="wipe"><div class="wipe-view"><span class="wipe-name">FANUC CRX-30iA</span><img src="assets/figures/bodies-crx30-hulls.webp" width="760" height="570" loading="lazy" alt="The collision bodies of the mobile unloader with the FANUC CRX-30iA, drawn in blue"><img class="top" src="assets/figures/bodies-crx30-render.webp" width="760" height="570" loading="lazy" alt="The mobile unloader with the FANUC CRX-30iA carrying a carton out of a truck"><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" value="64" aria-label="FANUC CRX-30iA: share of the picture shown as rendered"></div></figure>
+        </div>
+        <p>Physics, the executor's guards and the validity audit share the same collision bodies. The audit checks 60 robot frames and 240 crushing tests per simulated second, and a penetration deeper than 5 mm voids the episode. Drag a handle to compare.</p>
+      </section>
+
+      <hr>
+      <section id="scores" aria-labelledby="scores-title">
+        <h2 id="scores-title">Scores</h2>
+        <p class="eq" role="math" aria-label="UBS equals 100 times v times the maximum of zero and the fraction D W minus 0.5 S minus 2 C over W">UBS = 100 <i>v</i> · max<span class="paren">(</span>0, <span class="frac"><span><i>D<sub>W</sub></i> − 0.5 <i>S</i> − 2 <i>C</i></span><span><i>W</i></span></span><span class="paren">)</span></p>
+        <p class="eq" role="math" aria-label="eCPH equals v times 3600 D W over T plus 30 seconds times C plus 8 seconds times W minus D W">eCPH = <i>v</i> · <span class="frac"><span>3600 <i>D<sub>W</sub></i></span><span><i>T</i> + 30 s · <i>C</i> + 8 s · (<i>W</i> − <i>D<sub>W</sub></i>)</span></span></p>
+        <p>UBS is the leaderboard score and eCPH the throughput of the whole job. <i>W</i> is the workload, <i>D<sub>W</sub></i> the delivered items within it, <i>S</i> the disturbed and <i>C</i> the damaged items, <i>T</i> the robot time and <i>v</i> ∈ {0, 1} the physical validity.</p>
+        <p class="links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/scoring.md">Score definitions</a><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/paper-comparison.md">Full comparison protocol</a></p>
+      </section>
+
+      <hr>
+      <section id="results" aria-labelledby="results-title">
+        <h2 id="results-title">Main Results</h2>
+        <div class="chart" id="ubs-chart" hidden>
+          <ul class="chart-key"><li><span class="key ours"></span>Dual world model (ours)</li><li><span class="key ref"></span>Reference stack</li><li><span class="key oracle"></span>Privileged oracle, the unranked ceiling</li></ul>
+          <div class="chart-pair"></div>
+        </div>
+        <div class="result-tables" id="result-tables">
+          <div class="table-wrap"><table><caption>Truck unloading, 500 scenes, FANUC M-710iD/70</caption>
+            <thead><tr><th scope="col">System</th><th scope="col">Tier 0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">UBS</th><th scope="col">eCPH</th></tr></thead>
+            <tbody><tr data-sys="ref"><th scope="row">Reference stack</th><td>12.7</td><td>0.5</td><td>0.1</td><td>0.3</td><td>3.4</td><td>20</td></tr>
+              <tr class="ours" data-sys="ours"><th scope="row">Dual world model (ours)</th><td>96.0</td><td>33.1</td><td>15.4</td><td>10.6</td><td>38.8</td><td>53</td></tr>
+              <tr data-sys="oracle"><th scope="row">Privileged oracle*</th><td>95.5</td><td>75.2</td><td>54.3</td><td>48.5</td><td>68.4</td><td>83</td></tr></tbody></table></div>
+          <div class="table-wrap"><table><caption>Depalletizing, 500 scenes, FANUC R-2000iC/165F</caption>
+            <thead><tr><th scope="col">System</th><th scope="col">Tier 0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">UBS</th><th scope="col">eCPH</th></tr></thead>
+            <tbody><tr data-sys="ref"><th scope="row">Reference stack</th><td>75.4</td><td>58.6</td><td>36.0</td><td>28.4</td><td>49.6</td><td>105</td></tr>
+              <tr class="ours" data-sys="ours"><th scope="row">Dual world model (ours)</th><td>87.9</td><td>91.0</td><td>61.7</td><td>56.4</td><td>74.3</td><td>140</td></tr>
+              <tr data-sys="oracle"><th scope="row">Privileged oracle*</th><td>98.8</td><td>99.6</td><td>81.8</td><td>75.7</td><td>89.0</td><td>199</td></tr></tbody></table></div>
+          <p class="note">Full test split, Table 2 of the paper. * The oracle receives ground truth and is unranked.</p>
+        </div>
+        <p>Our dual world model is the best ranked system on both tasks. The gap to the oracle, which receives ground truth, is much wider inside the occluded truck than on pallets seen from above.</p>
+      </section>
+
+      <hr>
+      <section id="leaderboard" aria-labelledby="leaderboard-title">
+        <h2 id="leaderboard-title">Ten Systems on the Mini Split</h2>
+        <ul class="chart-key"><li><span class="key ours"></span>Dual world model (ours)</li><li><span class="key ref"></span>Other ranked systems</li><li><span class="key oracle"></span>Privileged, unranked</li></ul>
+        <div class="bars-pair">
+          <div class="bars-panel"><h3>Truck unloading</h3><ol class="bars">
+            <li class="oracle"><span class="name">Oracle, privileged</span><span class="track"><span class="bar" style="--v:67.3"></span></span><span class="num">67.3</span></li>
+            <li class="oracle"><span class="name">Oracle, perceived obstacles</span><span class="track"><span class="bar" style="--v:56.3"></span></span><span class="num">56.3</span></li>
+            <li class="ours"><span class="name">Dual world model (ours)</span><span class="track"><span class="bar" style="--v:37.6"></span></span><span class="num">37.6</span></li>
+            <li class="ref"><span class="name">Reference stack, top-down rule</span><span class="track"><span class="bar" style="--v:7.0"></span></span><span class="num">7.0</span></li>
+            <li class="ref"><span class="name">Reference stack</span><span class="track"><span class="bar" style="--v:3.2"></span></span><span class="num">3.2</span></li>
+            <li class="ref"><span class="name">Reference stack, random rule</span><span class="track"><span class="bar" style="--v:0.3"></span></span><span class="num">0.3</span></li>
+            <li class="ref"><span class="name">VLM picker</span><span class="track"><span class="bar" style="--v:0.3"></span></span><span class="num">0.3</span></li>
+            <li class="ref"><span class="name">VLM picker, 32B model</span><span class="track"><span class="bar" style="--v:0.1"></span></span><span class="num">0.1</span></li>
+            <li class="ref"><span class="name">π0.5, fine-tuned</span><span class="track"><span class="bar" style="--v:0.0"></span></span><span class="num">0.0</span></li>
+            <li class="ref"><span class="name">ACT</span><span class="track"><span class="bar" style="--v:0.0"></span></span><span class="num">0.0</span></li>
+          </ol></div>
+          <div class="bars-panel"><h3>Depalletizing</h3><ol class="bars">
+            <li class="oracle"><span class="name">Oracle, privileged</span><span class="track"><span class="bar" style="--v:88.9"></span></span><span class="num">88.9</span></li>
+            <li class="oracle"><span class="name">Oracle, perceived obstacles</span><span class="track"><span class="bar" style="--v:88.9"></span></span><span class="num">88.9</span></li>
+            <li class="ours"><span class="name">Dual world model (ours)</span><span class="track"><span class="bar" style="--v:79.9"></span></span><span class="num">79.9</span></li>
+            <li class="ref"><span class="name">VLM picker, 32B model</span><span class="track"><span class="bar" style="--v:51.6"></span></span><span class="num">51.6</span></li>
+            <li class="ref"><span class="name">Reference stack, top-down rule</span><span class="track"><span class="bar" style="--v:50.7"></span></span><span class="num">50.7</span></li>
+            <li class="ref"><span class="name">VLM picker</span><span class="track"><span class="bar" style="--v:50.0"></span></span><span class="num">50.0</span></li>
+            <li class="ref"><span class="name">Reference stack</span><span class="track"><span class="bar" style="--v:49.8"></span></span><span class="num">49.8</span></li>
+            <li class="ref"><span class="name">Reference stack, random rule</span><span class="track"><span class="bar" style="--v:49.2"></span></span><span class="num">49.2</span></li>
+            <li class="ref"><span class="name">π0.5, fine-tuned</span><span class="track"><span class="bar" style="--v:0.0"></span></span><span class="num">0.0</span></li>
+            <li class="ref"><span class="name">ACT</span><span class="track"><span class="bar" style="--v:0.0"></span></span><span class="num">0.0</span></li>
+          </ol></div>
+        </div>
+        <p>UBS over all tiers on the 160-scene mini split, which every system runs: rule-based stacks, vision-language pickers, end-to-end policies, our dual world model and two oracles.</p>
+      </section>
+
+      <hr>
+      <section id="extension" aria-labelledby="extension-title">
+        <h2 id="extension-title">Five Robots on the Same Scenes</h2>
+        <div class="bars-pair">
+          <div class="bars-panel"><h3>Truck unloading</h3><ol class="bars">
+            <li class="oracle"><span class="name">FANUC M-710iD/70</span><span class="track"><span class="bar" style="--v:67.3"></span></span><span class="num">67.3</span></li>
+            <li class="oracle"><span class="name">Commercial unloader, redesigned</span><span class="track"><span class="bar" style="--v:57.6"></span></span><span class="num">57.6</span></li>
+            <li class="oracle"><span class="name">Commercial unloader</span><span class="track"><span class="bar" style="--v:39.8"></span></span><span class="num">39.8</span></li>
+            <li class="oracle"><span class="name">FANUC M-20iD/35</span><span class="track"><span class="bar" style="--v:23.0"></span></span><span class="num">23.0</span></li>
+            <li class="oracle"><span class="name">FANUC CRX-30iA</span><span class="track"><span class="bar" style="--v:11.8"></span></span><span class="num">11.8</span></li>
+          </ol></div>
+          <div class="bars-panel"><h3>Depalletizing</h3><ol class="bars">
+            <li class="oracle"><span class="name">FANUC R-2000iC/165F</span><span class="track"><span class="bar" style="--v:88.9"></span></span><span class="num">88.9</span></li>
+            <li class="oracle"><span class="name">Commercial unloader, redesigned</span><span class="track"><span class="bar" style="--v:85.5"></span></span><span class="num">85.5</span></li>
+            <li class="oracle"><span class="name">FANUC M-20iD/35</span><span class="track"><span class="bar" style="--v:78.4"></span></span><span class="num">78.4</span></li>
+            <li class="oracle"><span class="name">FANUC CRX-30iA</span><span class="track"><span class="bar" style="--v:62.1"></span></span><span class="num">62.1</span></li>
+            <li class="oracle"><span class="name">Commercial unloader</span><span class="track"><span class="bar" style="--v:17.8"></span></span><span class="num">17.8</span></li>
+          </ol></div>
+        </div>
+        <p>The oracle's UBS on each robot of the main and extension tracks, on the mini split: the ceiling that the robot itself allows. The redesign gives the commercial unloader a lower, shorter body and a longer lift around the same arm, scored before any part is built.</p>
+      </section>
+
+      <hr>
+      <section id="rollouts" aria-labelledby="rollouts-title">
+        <h2 id="rollouts-title">Three Systems on the Same Scene</h2>
+        <div class="grid5 tagged">
+          <figure><span class="lead">Privileged oracle</span><img src="assets/figures/rollout-truck-oracle-0.webp" width="760" height="428" loading="lazy" alt="Privileged oracle on the test truck at time 0:00: 0 delivered, 0 disturbed, 0 collapsed"><figcaption>0:00 · 0 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-oracle-1.webp" width="760" height="428" loading="lazy" alt="Privileged oracle on the test truck at time 6:30: 12 delivered, 0 disturbed, 0 collapsed"><figcaption>6:30 · 12 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-oracle-2.webp" width="760" height="428" loading="lazy" alt="Privileged oracle on the test truck at time 12:30: 22 delivered, 2 disturbed, 1 collapsed"><figcaption>12:30 · 22 / 2 / 1</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-oracle-3.webp" width="760" height="428" loading="lazy" alt="Privileged oracle on the test truck at time 19:00: 29 delivered, 2 disturbed, 1 collapsed"><figcaption>19:00 · 29 / 2 / 1</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-oracle-4.webp" width="760" height="428" loading="lazy" alt="Privileged oracle on the test truck at time 25:29: 40 delivered, 5 disturbed, 1 collapsed"><figcaption>25:29 · 40 / 5 / 1</figcaption></figure>
+          <figure><span class="lead">Reference stack</span><img src="assets/figures/rollout-truck-ref-0.webp" width="760" height="428" loading="lazy" alt="Reference stack on the test truck at time 0:00: 0 delivered, 0 disturbed, 0 collapsed"><figcaption>0:00 · 0 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-ref-1.webp" width="760" height="428" loading="lazy" alt="Reference stack on the test truck at time 2:30: 1 delivered, 14 disturbed, 8 collapsed"><figcaption>2:30 · 1 / 14 / 8</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-ref-2.webp" width="760" height="428" loading="lazy" alt="Reference stack on the test truck at time 5:00: 2 delivered, 21 disturbed, 10 collapsed"><figcaption>5:00 · 2 / 21 / 10</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-ref-3.webp" width="760" height="428" loading="lazy" alt="Reference stack on the test truck at time 7:30: 5 delivered, 23 disturbed, 11 collapsed"><figcaption>7:30 · 5 / 23 / 11</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-ref-4.webp" width="760" height="428" loading="lazy" alt="Reference stack on the test truck at time 10:04: 6 delivered, 36 disturbed, 18 collapsed"><figcaption>10:04 · 6 / 36 / 18</figcaption></figure>
+          <figure><span class="lead">Dual world model (ours)</span><img src="assets/figures/rollout-truck-dwm-0.webp" width="760" height="428" loading="lazy" alt="Dual world model (ours) on the test truck at time 0:00: 0 delivered, 0 disturbed, 0 collapsed"><figcaption>0:00 · 0 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-dwm-1.webp" width="760" height="428" loading="lazy" alt="Dual world model (ours) on the test truck at time 8:30: 11 delivered, 0 disturbed, 0 collapsed"><figcaption>8:30 · 11 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-dwm-2.webp" width="760" height="428" loading="lazy" alt="Dual world model (ours) on the test truck at time 17:30: 22 delivered, 15 disturbed, 1 collapsed"><figcaption>17:30 · 22 / 15 / 1</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-dwm-3.webp" width="760" height="428" loading="lazy" alt="Dual world model (ours) on the test truck at time 26:00: 29 delivered, 19 disturbed, 4 collapsed"><figcaption>26:00 · 29 / 19 / 4</figcaption></figure>
+          <figure><img src="assets/figures/rollout-truck-dwm-4.webp" width="760" height="428" loading="lazy" alt="Dual world model (ours) on the test truck at time 34:37: 40 delivered, 33 disturbed, 16 collapsed"><figcaption>34:37 · 40 / 33 / 16</figcaption></figure>
+        </div>
+        <div class="grid5 tagged">
+          <figure><span class="lead">Privileged oracle</span><img src="assets/figures/rollout-pallet-oracle-0.webp" width="460" height="536" loading="lazy" alt="Privileged oracle on the test pallet at time 0:00: 0 delivered, 0 disturbed, 0 collapsed"><figcaption>0:00 · 0 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-oracle-1.webp" width="460" height="536" loading="lazy" alt="Privileged oracle on the test pallet at time 2:00: 5 delivered, 0 disturbed, 0 collapsed"><figcaption>2:00 · 5 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-oracle-2.webp" width="460" height="536" loading="lazy" alt="Privileged oracle on the test pallet at time 4:30: 12 delivered, 0 disturbed, 0 collapsed"><figcaption>4:30 · 12 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-oracle-3.webp" width="460" height="536" loading="lazy" alt="Privileged oracle on the test pallet at time 6:30: 16 delivered, 0 disturbed, 0 collapsed"><figcaption>6:30 · 16 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-oracle-4.webp" width="460" height="536" loading="lazy" alt="Privileged oracle on the test pallet at time 8:46: 22 delivered, 0 disturbed, 0 collapsed"><figcaption>8:46 · 22 / 0 / 0</figcaption></figure>
+          <figure><span class="lead">Reference stack</span><img src="assets/figures/rollout-pallet-ref-0.webp" width="460" height="536" loading="lazy" alt="Reference stack on the test pallet at time 0:00: 0 delivered, 0 disturbed, 0 collapsed"><figcaption>0:00 · 0 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-ref-1.webp" width="460" height="536" loading="lazy" alt="Reference stack on the test pallet at time 0:30: 1 delivered, 0 disturbed, 0 collapsed"><figcaption>0:30 · 1 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-ref-2.webp" width="460" height="536" loading="lazy" alt="Reference stack on the test pallet at time 1:30: 4 delivered, 0 disturbed, 0 collapsed"><figcaption>1:30 · 4 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-ref-3.webp" width="460" height="536" loading="lazy" alt="Reference stack on the test pallet at time 2:00: 5 delivered, 0 disturbed, 0 collapsed"><figcaption>2:00 · 5 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-ref-4.webp" width="460" height="536" loading="lazy" alt="Reference stack on the test pallet at time 2:49: 5 delivered, 1 disturbed, 1 collapsed"><figcaption>2:49 · 5 / 1 / 1</figcaption></figure>
+          <figure><span class="lead">Dual world model (ours)</span><img src="assets/figures/rollout-pallet-dwm-0.webp" width="460" height="536" loading="lazy" alt="Dual world model (ours) on the test pallet at time 0:00: 0 delivered, 0 disturbed, 0 collapsed"><figcaption>0:00 · 0 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-dwm-1.webp" width="460" height="536" loading="lazy" alt="Dual world model (ours) on the test pallet at time 2:00: 5 delivered, 0 disturbed, 0 collapsed"><figcaption>2:00 · 5 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-dwm-2.webp" width="460" height="536" loading="lazy" alt="Dual world model (ours) on the test pallet at time 4:30: 11 delivered, 0 disturbed, 0 collapsed"><figcaption>4:30 · 11 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-dwm-3.webp" width="460" height="536" loading="lazy" alt="Dual world model (ours) on the test pallet at time 6:30: 16 delivered, 0 disturbed, 0 collapsed"><figcaption>6:30 · 16 / 0 / 0</figcaption></figure>
+          <figure><img src="assets/figures/rollout-pallet-dwm-4.webp" width="460" height="536" loading="lazy" alt="Dual world model (ours) on the test pallet at time 8:39: 21 delivered, 0 disturbed, 0 collapsed"><figcaption>8:39 · 21 / 0 / 0</figcaption></figure>
+        </div>
+        <p>A tier-1 test truck and a tier-2 test pallet from start to end. Corners: time, then delivered / disturbed / collapsed items.</p>
+      </section>
+
+      <hr>
+      <section id="evaluation" aria-labelledby="evaluation-title">
+        <h2 id="evaluation-title">Evaluate Your Policy</h2>
+        <p id="toolkit">Test the policy interface locally with the commands below. To compare against the paper, package the policy in a Linux container and request a run on the private Isaac Sim evaluator.</p>
+        <pre><code>python -m pip install ".[policy]"
 python -m unloadbench_policy check -- python -m examples.policy.agent</code></pre>
-      <p class="inline-links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/submissions.md">Submission guide</a><a href="https://github.com/senad-robotics/UnloadBench/issues/new?template=evaluation-request.yml">Request an evaluation</a><a href="assets/replay.html">Development replay</a></p>
-      </div>
-    </section>
+        <p class="links"><a href="https://github.com/senad-robotics/UnloadBench/blob/main/docs/submissions.md">Submission guide</a><a href="https://github.com/senad-robotics/UnloadBench/issues/new?template=evaluation-request.yml">Request an evaluation</a><a href="assets/replay.html">Development replay</a></p>
+      </section>
 
-    <section class="section citation" id="citation">
-      <div class="rail"><h2>BibTeX</h2></div>
-      <div class="body">
-      <div class="citation-box"><button id="copy-citation" type="button" hidden>Copy</button>
-      <pre><code id="bibtex">@misc{que2026unloadbench,
-  title  = {UnloadBench: A Closed-Loop, Ground-Truth-Free Benchmark
-            for Robotic Truck Unloading and Depalletizing},
-  author = {Que, Haohua and Wang, Yishan and Gao, Haojia and Liu, Mingkai
-            and Zhang, Qian and You, Aolin and Zhao, Rong and Wei, Qi
-            and Li, Hua and Qiao, Fei},
-  year   = {2026},
-  url    = {https://senad-robotics.github.io/UnloadBench/}
+      <hr>
+      <section class="citation" id="citation" aria-labelledby="citation-title">
+        <h2 id="citation-title">BibTeX</h2>
+        <div class="citation-box"><button id="copy-citation" type="button" hidden>Copy</button>
+      <pre><code id="bibtex">@article{que2026unloadbench,
+  title   = {UnloadBench: A Closed-Loop, Ground-Truth-Free Benchmark
+             for Robotic Truck Unloading and Depalletizing},
+  author  = {Que, Haohua and Wang, Yishan and Gao, Haojia and Liu, Mingkai
+             and Zhang, Qian and You, Aolin and Zhao, Rong and Wei, Qi
+             and Li, Hua and Qiao, Fei},
+  journal = {arXiv preprint arXiv:2612.02100},
+  year    = {2026}
 }</code></pre></div><span id="copy-status" role="status"></span>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
   <footer><a href="https://github.com/senad-robotics/UnloadBench" lang="en">UnloadBench</a><span aria-hidden="true"> · </span><a href="https://github.com/senad-robotics/UnloadBench/blob/main/LICENSE">Licenses</a><span aria-hidden="true"> · </span>Page layout inspired by <a href="https://robotwin-platform.github.io/">RoboTwin</a></footer>
 </body>
