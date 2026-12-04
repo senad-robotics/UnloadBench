@@ -10,7 +10,7 @@
 
 ## Updates
 
-- **2026-12-04** The paper and the project film are updated to the partner's real-data collection: 1,000 site photographs and 100 h of worker video.
+- **2026-12-04** The paper and the project film are updated to the partner's real-data collection: 1,000 site photographs and 100 h of worker video. The robot gallery adds the SENAD M2.1.
 - **2026-12-03** Pull requests are open. We maintain UnloadBench for the long term and keep updating the benchmark, its tools and its documentation. [How to contribute](CONTRIBUTING.md)
 - **2026-12-01** The paper is on arXiv: [2612.02100](https://arxiv.org/abs/2612.02100).
 - **2026-11-29** First public release.
